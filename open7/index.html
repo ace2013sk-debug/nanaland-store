@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>7개 주소 한 번에 열기</title>
+<style>
+body{font-family:"Malgun Gothic",sans-serif;max-width:720px;margin:40px auto;padding:0 16px;color:#222}
+h1{font-size:22px}button{font-size:18px;padding:14px 22px;border:3px solid #222;background:#ffe34d;cursor:pointer;font-weight:700}
+table{border-collapse:collapse;width:100%;margin-top:20px}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left;font-size:14px}
+#msg{margin-top:12px;color:#b00;font-size:14px}
+</style></head><body>
+<h1>7개 주소 한 번에 열기 (같은 창 · 각각 다른 탭)</h1>
+<button id="go">7개 탭 모두 열기</button>
+<div id="msg"></div>
+<p style="font-size:13px;color:#555">주소창 오른쪽에 팝업 차단 표시가 뜨면 "항상 허용"을 선택한 뒤 버튼을 다시 눌러 주세요.</p>
+<table id="t"><tr><th>번호</th><th>이름</th><th>주소</th></tr></table>
+<script>
+var L=[
+["스토어","https://ace2013sk-debug.github.io/nanaland-store/"],
+["1 구글 가계부","https://ace2013sk-debug.github.io/household-budget-agent/index.html"],
+["2 뱅셀 가계부","https://ace2013sk-debug.github.io/household-dashboard-a42/index.html"],
+["3 엑셀 가계부","https://ace2013sk-debug.github.io/household-dashboard/index.html"],
+["4 모두의 주식","https://ace2013sk-debug.github.io/stock-dashboard/index.html"],
+["5 봄이 가족 재무","https://ace2013sk-debug.github.io/finance-dashboard/index.html"],
+["6 자산·투자 현황","https://ace2013sk-debug.github.io/asset-dashboard/index.html"]];
+var t=document.getElementById('t');
+L.forEach(function(x,i){var r=t.insertRow();r.insertCell().textContent=i+1;r.insertCell().textContent=x[0];var c=r.insertCell();var a=document.createElement('a');a.href=x[1];a.target='_blank';a.textContent=x[1];c.appendChild(a)});
+document.getElementById('go').onclick=function(){
+  var fail=0;
+  L.forEach(function(x){var w=window.open(x[1],'_blank');if(!w)fail++});
+  document.getElementById('msg').textContent=fail?('팝업이 차단되어 '+fail+'개가 열리지 않았습니다. 팝업 허용 후 다시 눌러 주세요.'):'';
+};
+</script></body></html>
