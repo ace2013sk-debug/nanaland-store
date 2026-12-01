@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><title>7개 주소 한 번에 열기</title>
+<html lang="ko"><head><meta charset="utf-8"><title>8개 주소 한 번에 열기</title>
 <style>
 body{font-family:"Malgun Gothic",sans-serif;max-width:720px;margin:40px auto;padding:0 16px;color:#222}
 h1{font-size:22px}button{font-size:18px;padding:14px 22px;border:3px solid #222;background:#ffe34d;cursor:pointer;font-weight:700}
 table{border-collapse:collapse;width:100%;margin-top:20px}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left;font-size:14px}
 #msg{margin-top:12px;color:#b00;font-size:14px}
 </style></head><body>
-<h1>7개 주소 한 번에 열기 (같은 창 · 각각 다른 탭)</h1>
-<button id="go">7개 탭 모두 열기</button>
+<h1>8개 주소 한 번에 열기 (같은 창 · 각각 다른 탭)</h1>
+<button id="go">8개 탭 모두 열기</button>
 <button id="nx" style="display:none;margin-left:8px;background:#cfe8ff"></button>
 <div id="msg"></div>
 <p style="font-size:13px;color:#555">주소창 오른쪽에 팝업 차단 표시가 뜨면 "항상 허용"을 선택한 뒤 버튼을 다시 눌러 주세요.</p>
@@ -17,6 +17,7 @@ var L=[
 ["스토어","https://ace2013sk-debug.github.io/nanaland-store/"],
 ["1 구글 가계부","https://ace2013sk-debug.github.io/household-budget-agent/index.html"],
 ["2 뱅셀 가계부","https://ace2013sk-debug.github.io/household-dashboard-a42/index.html"],
+["2-1 샘플 가계부(박영균)","https://ace2013sk-debug.github.io/report-1486b236/index.html"],
 ["3 엑셀 가계부","https://ace2013sk-debug.github.io/household-dashboard/index.html"],
 ["4 모두의 주식","https://ace2013sk-debug.github.io/stock-dashboard/index.html"],
 ["5 봄이 가족 재무","https://ace2013sk-debug.github.io/finance-dashboard/index.html"],
@@ -29,7 +30,7 @@ function refresh(){
   var left=[];L.forEach(function(x,i){if(!done[i])left.push(i);
     var st=document.getElementById('st'+i);if(st)st.textContent=done[i]?'열림':'대기'});
   var m=document.getElementById('msg'),n=document.getElementById('nx');
-  if(!left.length){m.textContent='7개 탭을 모두 열었습니다.';m.style.color='#060';n.style.display='none';return}
+  if(!left.length){m.textContent='8개 탭을 모두 열었습니다.';m.style.color='#060';n.style.display='none';return}
   n.style.display='inline-block';n.textContent='남은 '+left.length+'개 중 다음 탭 열기 ('+L[left[0]][0]+')';
   m.style.color='#b00';
 }
