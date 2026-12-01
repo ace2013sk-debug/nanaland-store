@@ -1,7 +1,65 @@
 <!doctype html>
 <html lang="ko">
 <head><meta property="og:type" content="website"><meta property="og:title" content="3-1. 복제 가계부 (샘플)"><meta property="og:description" content="재무 리뷰 대시보드 · 2019.01 ~ 2026.10"><meta name="twitter:card" content="summary_large_image"><meta data-standalone-images="mom-plan">
-<style id="full-page-fit-no-scrollbars-contract">html,body,.dashboard-viewport,.dashboard-viewport>.app,.dashboard-viewport>.app *{scrollbar-width:none;-ms-overflow-style:none}.dashboard-viewport::-webkit-scrollbar,.dashboard-viewport>.app::-webkit-scrollbar,.dashboard-viewport>.app *::-webkit-scrollbar{display:none;width:0;height:0}</style>
+<style id="full-page-fit-no-scrollbars-contract">html,body,.dashboard-viewport,.dashboard-viewport>.app,.dashboard-viewport>.app *{scrollbar-width:none;-ms-overflow-style:none}.dashboard-viewport::-webkit-scrollbar,.dashboard-viewport>.app::-webkit-scrollbar,.dashboard-viewport>.app *::-webkit-scrollbar{display:none;width:0;height:0}/* ===== 주머니 대시보드 ===== */
+#RAW_FINANCE_DASHBOARD_V2[data-pk-on] .top .filters{visibility:hidden}
+.pk-root{height:100%;display:flex;flex-direction:column;gap:8px;min-height:0;font-size:13px;color:var(--ink)}
+.pk-bar{display:flex;align-items:center;gap:18px;background:var(--panel);border:1px solid #dfe4f4;border-radius:16px;padding:7px 14px;flex:0 0 auto}
+.pk-grp{display:flex;align-items:center;gap:5px}.pk-pick{gap:6px;min-width:300px}.pk-right{margin-left:auto}
+.pk-lab{font-size:12px;font-weight:800;color:var(--muted);margin-right:3px}
+.pk-seg{border:1px solid #d9e0f4;background:#fff;color:#526078;border-radius:999px;padding:6px 13px;font-weight:700;font-size:13px;cursor:pointer}
+.pk-seg.on{border-color:#ff9c34;background:#fff6e8;color:#172033}
+.pk-pick select,.pk-bar select{border:1px solid #d9e0f4;border-radius:999px;padding:6px 10px;background:#fff;color:#172033;font-size:13px;font-weight:700}
+.pk-step{width:30px;height:30px;border-radius:50%;border:1px solid #d9e0f4;background:#fff;font-size:18px;line-height:1;cursor:pointer;color:#526078}
+.pk-step:hover,.pk-seg:hover{border-color:#8a36bd}
+.pk-tilde{font-weight:800;color:var(--muted)}.pk-fixed{font-weight:700;color:#526078}
+.pk-scope{flex:0 0 auto;font-size:13px;color:#526078;padding:0 4px}.pk-scope b{color:#172033;font-size:15px;margin:0 8px 0 4px}.pk-scope span{color:var(--muted);font-size:11px}
+.pk-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;flex:1 1 auto;min-height:0}
+.pk-card{background:var(--panel);border:1px solid #dfe4f4;border-top:5px solid var(--c);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:9px;cursor:pointer;min-height:0;overflow:hidden;box-shadow:0 8px 22px rgba(65,77,125,.07);transition:transform .12s,box-shadow .12s}
+.pk-card:hover,.pk-card:focus{transform:translateY(-3px);box-shadow:0 14px 28px rgba(65,77,125,.16);outline:none;border-color:var(--c)}
+.pk-chead{display:flex;align-items:center;gap:10px}.pk-ctitle{display:flex;flex-direction:column;min-width:0;flex:1}.pk-ctitle b{font-size:19px}.pk-ctitle small{color:var(--muted);font-size:11px;line-height:1.35;margin-top:2px}
+.pk-go{font-size:11px;font-weight:800;color:var(--c);white-space:nowrap;align-self:flex-start}
+.pk-nums{display:grid;grid-template-columns:1fr;gap:5px}
+.pk-num{display:flex;align-items:baseline;justify-content:space-between;border-radius:11px;padding:7px 11px;background:#f6f8ff}
+.pk-num span{font-size:12px;font-weight:800;color:#526078}.pk-num strong{font-size:21px;letter-spacing:-.3px}
+.pk-num.earn strong{color:#3f5ee8}.pk-num.spend strong{color:#e0457b}.pk-num.net{background:#eaf8f0}.pk-num.net.neg{background:#fff0f0}
+.pos{color:#0a7142}.neg{color:#ff3131}
+.pk-flow{display:flex;flex-direction:column;gap:4px}.pk-track{height:11px;border-radius:99px;background:#cfeedd;overflow:hidden}.pk-spent{display:block;height:100%;background:linear-gradient(90deg,#ff9c34,#e0457b);border-radius:99px}.pk-spent.deficit{background:#ff3131}
+.pk-flowtxt{font-size:11px;color:#526078}.pk-flowtxt.neg{color:#ff3131;font-weight:700}
+.pk-top{display:flex;flex-direction:column;gap:3px;border-top:1px dashed #dfe4f4;padding-top:8px;min-height:0;overflow:hidden}.pk-top em{font-style:normal;font-size:12px;font-weight:800;color:var(--muted)}
+.pk-top div{display:flex;justify-content:space-between;gap:8px;font-size:13px}.pk-top div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#33405a}.pk-top div b{white-space:nowrap}.pk-top i,.pk-tbl i{font-style:normal;font-size:10px;color:#8a36bd;background:#f5edff;border-radius:99px;padding:1px 6px;margin-left:5px}
+.pk-empty{color:var(--muted)}
+.pk-lower{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:10px;flex:0 0 300px;min-height:0}
+.pk-panel{background:var(--panel);border:1px solid #dfe4f4;border-radius:16px;padding:10px 14px;min-width:0;min-height:0;display:flex;flex-direction:column}
+.pk-ph{display:flex;align-items:center;gap:12px;margin-bottom:4px}.pk-ph b{font-size:14px}.pk-ph small{color:var(--muted);font-size:11px}
+.pk-legend{display:flex;gap:12px;margin-left:auto;font-size:11px;color:#526078}.pk-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.pk-svg{width:100%;flex:1;min-height:0}.pk-svg .grid{stroke:#e6eaf6;stroke-width:1}.pk-svg .zero{stroke:#9aa5bd;stroke-width:1.2}.pk-svg .ytx,.pk-svg .xtx{font-size:11px;fill:#718096}.pk-svg .xtx.sel{fill:#8a36bd;font-weight:800}.pk-svg .selband{fill:#f5edff}
+.pk-col{cursor:pointer}.pk-col:hover rect[fill="transparent"]{fill:rgba(138,54,189,.07)}
+.pk-hint{font-size:10px;color:var(--muted)}
+.pk-sum{gap:7px}.pk-srow{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #eef1fa;padding:4px 2px}.pk-srow span{color:#526078;font-weight:700}.pk-srow b{font-size:16px}.pk-srow.big b{font-size:22px}
+.pk-check{border-radius:12px;padding:7px 11px;font-weight:800;font-size:13px}.pk-check small{display:block;font-weight:600;font-size:10.5px;margin-top:2px;color:#526078}.pk-check.ok{background:#eaf8f0;color:#0a7142}.pk-check.bad{background:#fff0f0;color:#ff3131}
+.pk-notes{margin:2px 0 0;padding-left:16px;font-size:10.5px;color:#718096;line-height:1.5}
+.pk-warn{background:#fff0f0;color:#ff3131;border-radius:10px;padding:6px 12px;font-weight:700;font-size:12px}
+.pk-dhead{display:flex;align-items:center;gap:18px;background:var(--panel);border:1px solid #dfe4f4;border-left:6px solid var(--c);border-radius:16px;padding:8px 16px;flex:0 0 auto}
+.pk-back{border:1px solid #d9e0f4;background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer;color:#526078}.pk-back:hover{border-color:var(--c);color:var(--c)}
+.pk-dtitle{display:flex;align-items:center;gap:10px}.pk-dtitle .pk-pouch{width:40px;height:46px}.pk-dtitle div{display:flex;flex-direction:column}.pk-dtitle b{font-size:20px}.pk-dtitle small{color:var(--muted);font-size:11px}
+.pk-dk{display:flex;gap:12px;margin-left:auto}.pk-dk div{display:flex;flex-direction:column;align-items:flex-end;background:#f6f8ff;border-radius:11px;padding:6px 14px;min-width:150px}.pk-dk span{font-size:11px;font-weight:800;color:#526078}.pk-dk b{font-size:19px}
+.pk-dbody{display:grid;grid-template-columns:minmax(0,4.6fr) minmax(0,7.4fr);gap:10px;flex:1 1 auto;min-height:0}
+.pk-scroll{overflow:auto;flex:1;min-height:0}
+.pk-tbl{border-collapse:collapse;width:100%;font-size:12.5px}.pk-tbl th{position:sticky;top:0;background:#f3f5fd;color:#526078;font-weight:800;padding:6px 8px;text-align:right;white-space:nowrap;z-index:1}
+.pk-tbl th:nth-child(1),.pk-tbl th:nth-child(2),.pk-tbl th.lh{text-align:left}.pk-tbl td{padding:5px 8px;border-bottom:1px solid #eef1fa;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pk-tbl td.k{text-align:left;color:#718096;font-size:11px;width:44px}.pk-tbl td.n,.pk-tbl td.lh{text-align:left;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.pk-tbl td.s{color:var(--muted);width:56px}.pk-tbl tr.sub td{background:#f8f9ff;font-weight:800}.pk-tbl tr.tot td{background:#eef6ff;font-weight:900;border-top:2px solid #cbd6ff}
+.pk-tbl tr.refh td{background:#f4f4f4;color:#718096;font-size:11px;font-weight:800;text-align:left}.pk-tbl tr.ref td{color:#8a93a6}
+.pk-tbl td.neg,.pk-tbl td.a.neg{color:#ff3131}.pk-tbl td.tt{font-weight:800;background:#fafbff}
+.pk-tbl.wide th.lh,.pk-tbl.wide td.lh{position:sticky;left:0;background:#fff;z-index:2}.pk-tbl.wide th.lh{background:#f3f5fd;z-index:3}.pk-tbl.wide tr.sub td.lh{background:#f8f9ff}.pk-tbl.wide tr.tot td.lh{background:#eef6ff}
+.pk-tbl th.ch{cursor:pointer}.pk-tbl th.ch:hover{color:#8a36bd}.pk-tbl th.ch.sel{background:#f5edff;color:#8a36bd}
+
+.pk-d1 .pk-scroll{flex:1 1 52%}.pk-mini{flex:0 0 190px;display:flex;flex-direction:column;border-top:1px dashed #dfe4f4;margin-top:6px;padding-top:6px;min-height:0}
+.pk-tbl.wide{font-size:12px}.pk-tbl.wide td,.pk-tbl.wide th{padding:5px 6px}.pk-tbl.wide th.th2,.pk-tbl.wide td.tt{position:sticky;left:96px;z-index:2;background:#fafbff;border-right:2px solid #e3e8f8}.pk-tbl.wide th.th2{background:#f3f5fd;z-index:3}
+.pk-tbl.wide td.lh{min-width:96px;max-width:96px}
+
+</style>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>3-1. 복제 가계부 (샘플)</title>
@@ -248,6 +306,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     <div class="brand"><span class="brand-mark">▥</span><span>3-1. 복제 가계부 (샘플)</span></div>
     <nav class="menu">
       <button class="nav-item" data-page-target="momPlan"><span class="nav-icon">✦</span>기획 보드</button>
+      <button class="nav-item" data-page-target="pocket"><span class="nav-icon">◐</span>주머니 현황</button>
       <button class="nav-item active" data-page-target="netWorth"><span class="nav-icon">◉</span>순자산_현황</button>
       <button class="nav-item" data-page-target="trend"><span class="nav-icon">⌁</span>항목별 추세_8개년</button>
       <button class="nav-item" data-page-target="review"><span class="nav-icon">▤</span>재무 리뷰_8개년</button>
@@ -270,6 +329,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       <div class="filters"><span class="filter-label">기간</span><div class="year-row" id="yearButtons"></div><select id="monthFilter"><option value="all">전체 월</option></select><div class="aggregation-row" id="aggregationButtons"><button class="chip aggregation" type="button" data-aggregation="yearAverage" title="각 연도의 월평균으로 전환합니다. 다시 누르면 월별 보기로 돌아갑니다.">연도 별 평균</button><button class="chip aggregation" type="button" data-aggregation="yearTotal" title="각 연도의 총액으로 전환합니다. 다시 누르면 월별 보기로 돌아갑니다.">연도 별 총액</button></div><span class="filter-label">소유자</span><div class="owner-row" id="ownerButtons"></div></div>
     </header>
     <div class="workspace">
+      <section class="page" data-page="pocket"><div class="page-head"><h2>주머니 대시보드</h2><span class="page-note">소득원 4개 주머니로 다시 묶어 보는 화면 · 원본 데이터는 읽기만 하며 변경되지 않습니다</span></div><div class="page-body"></div></section>
       <section class="page" data-page="momPlan"><div class="page-head"><h2>기획 보드</h2><span class="page-note">기획 이미지</span></div><div class="page-body"><div class="mom-upload-card" data-mom-slot="1"><input data-mom-upload type="file" accept="image/*" id="momUpload1"><label class="mom-upload-button" for="momUpload1">이미지 업로드</label><img class="mom-upload-preview" alt="추가 이미지 1"></div><div class="mom-upload-card" data-mom-slot="2"><input data-mom-upload type="file" accept="image/*" id="momUpload2"><label class="mom-upload-button" for="momUpload2">이미지 업로드</label><img class="mom-upload-preview" alt="추가 이미지 2"></div><div class="mom-upload-card" data-mom-slot="3"><input data-mom-upload type="file" accept="image/*" id="momUpload3"><label class="mom-upload-button" for="momUpload3">이미지 업로드</label><img class="mom-upload-preview" alt="추가 이미지 3"></div><div class="mom-plan-stage"><img class="mom-plan-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY3NSIgdmlld0JveD0iMCAwIDEyMDAgNjc1Ij48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9IiNlZWYyZjciLz48cmVjdCB4PSI0MCIgeT0iNDAiIHdpZHRoPSIxMTIwIiBoZWlnaHQ9IjU5NSIgcng9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNiNmMyZDIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgMTAiLz48dGV4dCB4PSI2MDAiIHk9IjMyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZpbGw9IiM2YjdhOTAiPuq4sO2ajSDsnbTrr7jsp4Ag7JiB7JetICjsg5jtlIwpPC90ZXh0Pjx0ZXh0IHg9IjYwMCIgeT0iMzg1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyOCIgZmlsbD0iIzhhOTdhYSI+7J2066+47KeA66W8IOyYrOugpCDrgpjrp4zsnZgg6riw7ZqNIOuztOuTnOuhnCDsgqzsmqntlZjshLjsmpQ8L3RleHQ+PC9zdmc+" alt="기획 보드"></div><div class="mom-upload-card" data-mom-slot="4"><input data-mom-upload type="file" accept="image/*" id="momUpload4"><label class="mom-upload-button" for="momUpload4">이미지 업로드</label><img class="mom-upload-preview" alt="추가 이미지 4"></div><div class="mom-upload-card" data-mom-slot="5"><input data-mom-upload type="file" accept="image/*" id="momUpload5"><label class="mom-upload-button" for="momUpload5">이미지 업로드</label><img class="mom-upload-preview" alt="추가 이미지 5"></div><div class="mom-upload-card" data-mom-slot="6"><input data-mom-upload type="file" accept="image/*" id="momUpload6"><label class="mom-upload-button" for="momUpload6">이미지 업로드</label><img class="mom-upload-preview" alt="추가 이미지 6"></div></div></section>
       <section class="page" data-page="review"><div class="page-head"><h2>재무 리뷰_8개년</h2><span class="page-note">Excel 피벗 템플릿의 행 계층과 기간 구조를 재현합니다.</span></div><div class="page-body"></div></section>
       <section class="page" data-page="review13"><div class="page-head"><h2>재무 리뷰_13개월</h2><span class="page-note">최근 13개월의 월별 재무 리뷰입니다.</span></div><div class="page-body"></div></section>
@@ -540,9 +600,282 @@ function renderReviewItemSafe(){destroyCharts();normalizeReviewItemSelectionForP
 document.addEventListener('click',event=>{if(!event.target.closest('[data-review-item-clear]'))return;event.preventDefault();event.stopImmediatePropagation();state.reviewSelections=[];state.reviewSelection=null;if(['reviewItem','chartLabor','chartBusiness','chartStock','chartRealEstate'].includes(state.page))renderReviewItemSafe()},true);
 document.addEventListener('click',event=>{const button=event.target.closest('[data-review-item-multi-toggle]');if(!button)return;state.reviewItemMultiSelect=!state.reviewItemMultiSelect;if(!state.reviewItemMultiSelect&&Array.isArray(state.reviewSelections)&&state.reviewSelections.length>1)state.reviewSelections=state.reviewSelections.slice(0,1);if(['reviewItem','chartLabor','chartBusiness','chartStock','chartRealEstate'].includes(state.page))renderPage(state.page)});
 function renderMomPlan(){const b=pageBody('momPlan');if(!b)return;const sources=['data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY3NSIgdmlld0JveD0iMCAwIDEyMDAgNjc1Ij48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9IiNlZWYyZjciLz48cmVjdCB4PSI0MCIgeT0iNDAiIHdpZHRoPSIxMTIwIiBoZWlnaHQ9IjU5NSIgcng9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNiNmMyZDIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgMTAiLz48dGV4dCB4PSI2MDAiIHk9IjMyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZpbGw9IiM2YjdhOTAiPuq4sO2ajSDsnbTrr7jsp4Ag7JiB7JetICjsg5jtlIwpPC90ZXh0Pjx0ZXh0IHg9IjYwMCIgeT0iMzg1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyOCIgZmlsbD0iIzhhOTdhYSI+7J2066+47KeA66W8IOyYrOugpCDrgpjrp4zsnZgg6riw7ZqNIOuztOuTnOuhnCDsgqzsmqntlZjshLjsmpQ8L3RleHQ+PC9zdmc+','data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY3NSIgdmlld0JveD0iMCAwIDEyMDAgNjc1Ij48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9IiNlZWYyZjciLz48cmVjdCB4PSI0MCIgeT0iNDAiIHdpZHRoPSIxMTIwIiBoZWlnaHQ9IjU5NSIgcng9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNiNmMyZDIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgMTAiLz48dGV4dCB4PSI2MDAiIHk9IjMyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZpbGw9IiM2YjdhOTAiPuq4sO2ajSDsnbTrr7jsp4Ag7JiB7JetICjsg5jtlIwpPC90ZXh0Pjx0ZXh0IHg9IjYwMCIgeT0iMzg1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyOCIgZmlsbD0iIzhhOTdhYSI+7J2066+47KeA66W8IOyYrOugpCDrgpjrp4zsnZgg6riw7ZqNIOuztOuTnOuhnCDsgqzsmqntlZjshLjsmpQ8L3RleHQ+PC9zdmc+','data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY3NSIgdmlld0JveD0iMCAwIDEyMDAgNjc1Ij48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9IiNlZWYyZjciLz48cmVjdCB4PSI0MCIgeT0iNDAiIHdpZHRoPSIxMTIwIiBoZWlnaHQ9IjU5NSIgcng9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNiNmMyZDIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgMTAiLz48dGV4dCB4PSI2MDAiIHk9IjMyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZpbGw9IiM2YjdhOTAiPuq4sO2ajSDsnbTrr7jsp4Ag7JiB7JetICjsg5jtlIwpPC90ZXh0Pjx0ZXh0IHg9IjYwMCIgeT0iMzg1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyOCIgZmlsbD0iIzhhOTdhYSI+7J2066+47KeA66W8IOyYrOugpCDrgpjrp4zsnZgg6riw7ZqNIOuztOuTnOuhnCDsgqzsmqntlZjshLjsmpQ8L3RleHQ+PC9zdmc+','data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY3NSIgdmlld0JveD0iMCAwIDEyMDAgNjc1Ij48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9IiNlZWYyZjciLz48cmVjdCB4PSI0MCIgeT0iNDAiIHdpZHRoPSIxMTIwIiBoZWlnaHQ9IjU5NSIgcng9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNiNmMyZDIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgMTAiLz48dGV4dCB4PSI2MDAiIHk9IjMyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZpbGw9IiM2YjdhOTAiPuq4sO2ajSDsnbTrr7jsp4Ag7JiB7JetICjsg5jtlIwpPC90ZXh0Pjx0ZXh0IHg9IjYwMCIgeT0iMzg1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyOCIgZmlsbD0iIzhhOTdhYSI+7J2066+47KeA66W8IOyYrOugpCDrgpjrp4zsnZgg6riw7ZqNIOuztOuTnOuhnCDsgqzsmqntlZjshLjsmpQ8L3RleHQ+PC9zdmc+','data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY3NSIgdmlld0JveD0iMCAwIDEyMDAgNjc1Ij48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9IiNlZWYyZjciLz48cmVjdCB4PSI0MCIgeT0iNDAiIHdpZHRoPSIxMTIwIiBoZWlnaHQ9IjU5NSIgcng9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNiNmMyZDIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgMTAiLz48dGV4dCB4PSI2MDAiIHk9IjMyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZpbGw9IiM2YjdhOTAiPuq4sO2ajSDsnbTrr7jsp4Ag7JiB7JetICjsg5jtlIwpPC90ZXh0Pjx0ZXh0IHg9IjYwMCIgeT0iMzg1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyOCIgZmlsbD0iIzhhOTdhYSI+7J2066+47KeA66W8IOyYrOugpCDrgpjrp4zsnZgg6riw7ZqNIOuztOuTnOuhnCDsgqzsmqntlZjshLjsmpQ8L3RleHQ+PC9zdmc+','data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY3NSIgdmlld0JveD0iMCAwIDEyMDAgNjc1Ij48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9IiNlZWYyZjciLz48cmVjdCB4PSI0MCIgeT0iNDAiIHdpZHRoPSIxMTIwIiBoZWlnaHQ9IjU5NSIgcng9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNiNmMyZDIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgMTAiLz48dGV4dCB4PSI2MDAiIHk9IjMyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZpbGw9IiM2YjdhOTAiPuq4sO2ajSDsnbTrr7jsp4Ag7JiB7JetICjsg5jtlIwpPC90ZXh0Pjx0ZXh0IHg9IjYwMCIgeT0iMzg1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyOCIgZmlsbD0iIzhhOTdhYSI+7J2066+47KeA66W8IOyYrOugpCDrgpjrp4zsnZgg6riw7ZqNIOuztOuTnOuhnCDsgqzsmqntlZjshLjsmpQ8L3RleHQ+PC9zdmc+'];const cards=sources.map((src,n)=>{const slot=n+1;return `<div class="mom-upload-card has-image" data-mom-slot="${slot}"><input data-mom-upload type="file" accept="image/*" id="momUpload${slot}"><img class="mom-upload-preview" src="${src}" alt="기획 이미지 ${slot}"></div>`}).join('');b.innerHTML=`${cards}<div class="mom-plan-stage"><img class="mom-plan-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY3NSIgdmlld0JveD0iMCAwIDEyMDAgNjc1Ij48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9IiNlZWYyZjciLz48cmVjdCB4PSI0MCIgeT0iNDAiIHdpZHRoPSIxMTIwIiBoZWlnaHQ9IjU5NSIgcng9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNiNmMyZDIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgMTAiLz48dGV4dCB4PSI2MDAiIHk9IjMyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZpbGw9IiM2YjdhOTAiPuq4sO2ajSDsnbTrr7jsp4Ag7JiB7JetICjsg5jtlIwpPC90ZXh0Pjx0ZXh0IHg9IjYwMCIgeT0iMzg1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyOCIgZmlsbD0iIzhhOTdhYSI+7J2066+47KeA66W8IOyYrOugpCDrgpjrp4zsnZgg6riw7ZqNIOuztOuTnOuhnCDsgqzsmqntlZjshLjsmpQ8L3RleHQ+PC9zdmc+" alt="기획 보드"></div>`;b.querySelectorAll('[data-mom-upload]').forEach(input=>input.addEventListener('change',()=>{const file=input.files?.[0],card=input.closest('.mom-upload-card'),preview=card?.querySelector('.mom-upload-preview');if(!file||!preview)return;if(preview.dataset.objectUrl)URL.revokeObjectURL(preview.dataset.objectUrl);const objectUrl=URL.createObjectURL(file);preview.dataset.objectUrl=objectUrl;preview.src=objectUrl;card.classList.add('has-image')}))}
-const renderers={momPlan:renderMomPlan,review:renderReview,review13:renderReview,reviewItem:renderReviewItemSafe,chartLabor:renderReviewItemSafe,chartBusiness:renderReviewItemSafe,chartStock:renderReviewItemSafe,chartRealEstate:renderReviewItemSafe,netWorth:renderNetWorth,trend:renderTrend,trend13:renderTrend13,summary:renderSummaryMonthly,hierarchy:renderHierarchy,hierarchyList:renderHierarchyList};
+
+/* ===== 주머니 대시보드 (보기 전용) =====
+   원본 FINANCIAL_REVIEW_DATA·RAW_ROWS는 읽기만 하며 어떤 값도 바꾸지 않습니다.
+   금액은 원본 행의 월별(periods)·연간(annuals)·총합(total) 값을 그대로 합산하고,
+   소득원 4개 주머니의 합계는 원본 총계 행과 항상 대조합니다. */
+const PK_SPEC=[
+{id:'labor',name:'근로 소득',icon:'💼',color:'#3f5ee8',desc:'급여·상여·지원금 ↔ 생활비·월세',earn:[11,12,13,14],spend:[16,17],ref:[],moved:{},net:v=>v(8)-v(18)-v(19)-v(20)},
+{id:'biz',name:'사업 소득',icon:'🏠',color:'#ff9c34',desc:'쉐어하우스·에어비앤비 ↔ 운영 지출·이자·부부 외·김봄',earn:[25,82],spend:[27,29,30,85,91,19,20],ref:[28],moved:{19:'근로 소득에서 이동',20:'근로 소득에서 이동'},net:v=>v(23)+v(19)+v(20)},
+{id:'stock',name:'투자 · 주식',icon:'📈',color:'#8a36bd',desc:'주식 실현수익 ↔ 대출·신용 이자·지원금·양도세·부부',earn:[98],spend:[99,100,101,102,103,104,18],ref:[],moved:{18:'근로 소득에서 이동'},net:v=>v(97)+v(18)},
+{id:'re',name:'투자 · 부동산',icon:'🏢',color:'#0a7142',desc:'시세 상승 ↔ 투자비용·물건',earn:[106],spend:[107,109],ref:[108],moved:{},net:v=>v(105)}
+];
+const PK_TOTAL_ROW=7;
+const pk={mode:'month',y:'',m:'',fy:'',fm:'',ty:'',tm:'',unit:'won',view:'cards',open:null,bound:false};
+function pkMin(){return FINANCIAL_REVIEW_CONTRACT.periodMin}
+function pkMax(){return FINANCIAL_REVIEW_CONTRACT.periodMax}
+function pkYears(){const a=Number(pkMin().slice(0,4)),b=Number(pkMax().slice(0,4));return Array.from({length:b-a+1},(_,i)=>a+i)}
+function pkMonthsIn(y){const a=y===Number(pkMin().slice(0,4))?Number(pkMin().slice(5,7)):1,b=y===Number(pkMax().slice(0,4))?Number(pkMax().slice(5,7)):12;return Array.from({length:b-a+1},(_,i)=>a+i)}
+function pkKey(y,m){return `${y}-${String(m).padStart(2,'0')}`}
+function pkClamp(k){return k<pkMin()?pkMin():k>pkMax()?pkMax():k}
+function pkList(from,to){const out=[];let y=Number(from.slice(0,4)),m=Number(from.slice(5,7));const ey=Number(to.slice(0,4)),em=Number(to.slice(5,7));while(y<ey||(y===ey&&m<=em)){out.push(pkKey(y,m));m++;if(m===13){m=1;y++}}return out}
+function pkShift(k,d){let y=Number(k.slice(0,4)),m=Number(k.slice(5,7))+d;while(m<1){m+=12;y--}while(m>12){m-=12;y++}return pkKey(y,m)}
+function pkInit(){if(pk.y)return;const last=pkMax();pk.y=last.slice(0,4);pk.m=String(Number(last.slice(5,7)));pk.fy=pkMin().slice(0,4);pk.fm=String(Number(pkMin().slice(5,7)));pk.ty=pk.y;pk.tm=pk.m}
+/* 선택 기간 → {from,to} (YYYY-MM) */
+function pkScope(){
+  if(pk.mode==='all')return{from:pkMin(),to:pkMax()};
+  if(pk.mode==='year')return{from:pkClamp(pkKey(pk.y,1)),to:pkClamp(pkKey(pk.y,12))};
+  if(pk.mode==='range'){let f=pkClamp(pkKey(pk.fy,pk.fm)),t=pkClamp(pkKey(pk.ty,pk.tm));if(f>t)[f,t]=[t,f];return{from:f,to:t}}
+  const k=pkClamp(pkKey(pk.y,pk.m));return{from:k,to:k};
+}
+function pkScopeLabel(sc){
+  if(pk.mode==='all')return `전체 기간 ${sc.from} ~ ${sc.to}`;
+  if(pk.mode==='year')return `${pk.y}년 (${sc.from} ~ ${sc.to})`;
+  if(pk.mode==='range')return `${sc.from} ~ ${sc.to}`;
+  return `${sc.from.slice(0,4)}년 ${Number(sc.from.slice(5,7))}월`;
+}
+/* 원본 행 하나의 기간 합계: 한 해 전체를 포함하면 원본 연간 열 값, 아니면 월별 값의 합.
+   전체 기간은 원본 '총계' 열 값. 원본 재무 리뷰 화면과 같은 기준입니다. */
+function pkVal(row,from,to){
+  if(!row)return 0;
+  if(from<=pkMin()&&to>=pkMax()&&Number.isFinite(Number(row.total)))return Number(row.total);
+  const maxY=Number(pkMax().slice(0,4)),maxM=Number(pkMax().slice(5,7));
+  const fy=Number(from.slice(0,4)),fm=Number(from.slice(5,7)),ty=Number(to.slice(0,4)),tm=Number(to.slice(5,7));
+  let total=0;
+  for(let y=fy;y<=ty;y++){
+    const a=y===fy?fm:1,b=y===ty?tm:12,yEnd=y===maxY?maxM:12;
+    const annual=row.annuals?row.annuals[String(y)]:undefined;
+    if(a===1&&b>=yEnd&&annual!==undefined&&annual!==null&&Number.isFinite(Number(annual)))total+=Number(annual);
+    else for(let m=a;m<=b;m++)total+=Number((row.periods||{})[pkKey(y,m)]||0);
+  }
+  return total;
+}
+function pkLabel(row){
+  if(!row)return '(원본 행 없음)';
+  const t=String(row.detail||row.middle||row.major||'').replace(/\\n|\n/g,' ').replace(/^[ㄴ■★\s]+/,'').replace(/\s*\(\+\)\s*$/,'').replace(/\s+/g,' ').trim();
+  return t||'(이름 없음)';
+}
+/* 한 기간의 주머니 4개 + 총계 대조 */
+function pkCalc(from,to){
+  const map=new Map(FINANCIAL_REVIEW_DATA.map(r=>[r.rowIndex,r]));
+  const v=i=>pkVal(map.get(i),from,to);
+  let missing=[];
+  const pockets=PK_SPEC.map(p=>{
+    [...p.earn,...p.spend,...p.ref].forEach(i=>{if(!map.get(i))missing.push(i)});
+    const earnLines=p.earn.map(i=>({r:i,label:pkLabel(map.get(i)),amount:v(i)}));
+    const spendLines=p.spend.map(i=>({r:i,label:pkLabel(map.get(i)),amount:-v(i),tag:p.moved[i]||''}));
+    const refLines=p.ref.map(i=>({r:i,label:pkLabel(map.get(i)),amount:-v(i)}));
+    const net=p.net(v);
+    const earn=earnLines.reduce((s,x)=>s+x.amount,0);
+    const spendSum=spendLines.reduce((s,x)=>s+x.amount,0);
+    const adj=earn-spendSum-net;
+    if(Math.abs(adj)>=0.5)spendLines.push({r:null,label:'원본 소계와의 차이 조정',amount:adj,adj:true,tag:''});
+    const spend=spendLines.reduce((s,x)=>s+x.amount,0);
+    return{...p,earnLines,spendLines,refLines,earn,spend,net:earn-spend,netSource:net};
+  });
+  const sumNet=pockets.reduce((s,p)=>s+p.net,0),sumEarn=pockets.reduce((s,p)=>s+p.earn,0),sumSpend=pockets.reduce((s,p)=>s+p.spend,0);
+  const grand=v(PK_TOTAL_ROW);
+  return{from,to,pockets,sumNet,sumEarn,sumSpend,grand,diff:sumNet-grand,missing:[...new Set(missing)]};
+}
+/* 추이 열: 월(≤24개월) 또는 연도 */
+function pkCols(from,to){
+  const ms=pkList(from,to);
+  if(ms.length<=24)return ms.map(k=>({from:k,to:k,label:`${k.slice(2,4)}.${k.slice(5,7)}`,key:k}));
+  const out=[];
+  for(let y=Number(from.slice(0,4));y<=Number(to.slice(0,4));y++){
+    const a=pkClamp(pkKey(y,1))<from?from:pkClamp(pkKey(y,1)),bRaw=pkClamp(pkKey(y,12)),b=bRaw>to?to:bRaw;
+    out.push({from:a,to:b,label:`${y}`,key:String(y)});
+  }
+  return out;
+}
+function pkTrendScope(sc){
+  if(pk.mode==='month'){const f=pkShift(sc.to,-11);return{from:f<pkMin()?pkMin():f,to:sc.to,selected:sc.to}}
+  return{from:sc.from,to:sc.to,selected:null};
+}
+function pkFmt(x,unit){
+  unit=unit||pk.unit;const n=Number(x)||0,a=Math.abs(n);let s;
+  if(unit==='man')s=Math.round(a/10000).toLocaleString('ko-KR')+'만원';
+  else if(unit==='eok')s=(a/1e8).toFixed(2)+'억원';
+  else s=Math.round(a).toLocaleString('ko-KR')+'원';
+  const zero=unit==='man'?Math.round(a/10000)===0:unit==='eok'?(a/1e8).toFixed(2)==='0.00':Math.round(a)===0;
+  return(n<0&&!zero?'-':'')+s;
+}
+function pkNum(x){const n=Math.round(Number(x)||0);return n<0?`(${Math.abs(n).toLocaleString('ko-KR')})`:n.toLocaleString('ko-KR')}
+function pkShort(x){const a=Math.abs(x);const s=a>=1e8?(a/1e8).toFixed(a>=1e9?0:1)+'억':a>=1e4?Math.round(a/1e4).toLocaleString('ko-KR')+'만':String(Math.round(a));return(x<0?'-':'')+s}
+function pkEsc(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function pkCls(x){return Math.round(x)<0?'neg':'pos'}
+function pkPouch(color,ratio,deficit){
+  const id='pkc'+Math.random().toString(36).slice(2,8),r=Math.max(0,Math.min(1,ratio)),top=62-48*r;
+  return `<svg class="pk-pouch" viewBox="0 0 64 72" width="56" height="64" aria-hidden="true"><defs><clipPath id="${id}"><path d="M20 16Q9 24 8 42Q7 63 32 65Q57 63 56 42Q55 24 44 16Z"/></clipPath></defs><path d="M20 16Q9 24 8 42Q7 63 32 65Q57 63 56 42Q55 24 44 16Z" fill="#fff"/><rect x="0" y="${top.toFixed(1)}" width="64" height="72" fill="${deficit?'#ff9c9c':color}" opacity=".85" clip-path="url(#${id})"/><path d="M20 16Q9 24 8 42Q7 63 32 65Q57 63 56 42Q55 24 44 16Z" fill="none" stroke="${deficit?'#ff3131':color}" stroke-width="3"/><path d="M22 16Q32 22 42 16L46 8Q32 14 18 8Z" fill="${deficit?'#ff3131':color}"/><circle cx="32" cy="18" r="3" fill="#fff"/></svg>`;
+}
+function pkControls(sc){
+  const years=pkYears();
+  const ySel=(attr,val)=>`<select data-pk-sel="${attr}">${years.map(y=>`<option value="${y}"${String(y)===String(val)?' selected':''}>${y}년</option>`).join('')}</select>`;
+  const mSel=(attr,y,val)=>`<select data-pk-sel="${attr}">${pkMonthsIn(Number(y)).map(m=>`<option value="${m}"${String(m)===String(val)?' selected':''}>${m}월</option>`).join('')}</select>`;
+  let body='';
+  if(pk.mode==='month')body=`<button class="pk-step" data-pk-step="-1" title="이전 달">‹</button>${ySel('y',pk.y)}${mSel('m',pk.y,pk.m)}<button class="pk-step" data-pk-step="1" title="다음 달">›</button>`;
+  else if(pk.mode==='year')body=`<button class="pk-step" data-pk-step="-1" title="이전 해">‹</button>${ySel('y',pk.y)}<button class="pk-step" data-pk-step="1" title="다음 해">›</button>`;
+  else if(pk.mode==='range')body=`${ySel('fy',pk.fy)}${mSel('fm',pk.fy,pk.fm)}<span class="pk-tilde">~</span>${ySel('ty',pk.ty)}${mSel('tm',pk.ty,pk.tm)}`;
+  else body=`<span class="pk-fixed">${pkMin()} ~ ${pkMax()}</span>`;
+  const seg=(m,t)=>`<button class="pk-seg${pk.mode===m?' on':''}" data-pk-mode="${m}">${t}</button>`;
+  const un=(u,t)=>`<button class="pk-seg${pk.unit===u?' on':''}" data-pk-unit="${u}">${t}</button>`;
+  return `<div class="pk-bar"><div class="pk-grp"><span class="pk-lab">기간</span>${seg('month','한 달')}${seg('year','1년')}${seg('all','전체')}${seg('range','직접 설정')}</div><div class="pk-grp pk-pick">${body}</div><div class="pk-grp pk-right"><span class="pk-lab">단위</span>${un('won','원')}${un('man','만원')}${un('eok','억원')}</div></div>`;
+}
+function pkBar(p){
+  const e=p.earn,s=p.spend;
+  if(e<=0&&s<=0)return `<div class="pk-flow"><div class="pk-track"></div><div class="pk-flowtxt">거래 없음</div></div>`;
+  const deficit=p.net<0;
+  const pct=e>0?Math.min(100,Math.max(0,s/e*100)):100;
+  const txt=e>0?(deficit?`지출이 수입보다 ${Math.round(s/e*100-100)}% 많음`:`번 돈의 ${Math.round(s/e*100)}%를 사용`):'번 돈 없이 지출만 발생';
+  return `<div class="pk-flow"><div class="pk-track"><span class="pk-spent${deficit?' deficit':''}" style="width:${pct.toFixed(1)}%"></span></div><div class="pk-flowtxt${deficit?' neg':''}">${txt}</div></div>`;
+}
+function pkCards(c){
+  return c.pockets.map(p=>{
+    const ratio=p.earn>0?Math.max(0,p.net)/p.earn:0,deficit=p.net<0;
+    const box=(title,lines,n)=>{const t=[...lines].filter(x=>Math.round(x.amount)!==0).sort((a,b)=>Math.abs(b.amount)-Math.abs(a.amount)).slice(0,n);return `<div class="pk-top"><em>${title}</em>${t.length?t.map(x=>`<div><span>${pkEsc(x.label)}${x.tag?`<i>${x.tag}</i>`:''}</span><b>${pkFmt(x.amount)}</b></div>`).join(''):'<div class="pk-empty">내역 없음</div>'}</div>`};
+    return `<div class="pk-card" role="button" tabindex="0" data-pk-open="${p.id}" style="--c:${p.color}">
+      <div class="pk-chead">${pkPouch(p.color,ratio,deficit)}<div class="pk-ctitle"><b>${p.name}</b><small>${p.desc}</small></div><span class="pk-go">상세 보기 ›</span></div>
+      <div class="pk-nums">
+        <div class="pk-num earn"><span>번 돈</span><strong>${pkFmt(p.earn)}</strong></div>
+        <div class="pk-num spend"><span>쓴 돈</span><strong>${pkFmt(p.spend)}</strong></div>
+        <div class="pk-num net ${pkCls(p.net)}"><span>남은 돈</span><strong>${pkFmt(p.net)}</strong></div>
+      </div>
+      ${pkBar(p)}
+      ${box('번 돈 구성',p.earnLines,3)}
+      ${box('쓴 돈 TOP 4',p.spendLines,4)}
+    </div>`;
+  }).join('');
+}
+function pkChart(cols,series,selected,defs,dims){
+  defs=defs||PK_SPEC.map(p=>({name:p.name+' 남은 돈',color:p.color}));
+  const W=(dims&&dims.W)||1120,H=(dims&&dims.H)||250,L=64,R=10,T=12,B=28,n=cols.length;
+  const vals=series.flat();let mx=Math.max(0,...vals),mn=Math.min(0,...vals);
+  if(mx===mn){mx=1;mn=0}
+  const step0=(mx-mn)/4,mag=Math.pow(10,Math.floor(Math.log10(step0||1))),stepN=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=step0)||mag*10;
+  const top=Math.ceil(mx/stepN)*stepN,bot=Math.floor(mn/stepN)*stepN,rng=(top-bot)||1;
+  const y=x=>T+(H-T-B)*(1-(x-bot)/rng),gw=(W-L-R)/n,bw=Math.max(2,Math.min(20,gw*.8/defs.length));
+  let g='';
+  for(let t=bot;t<=top+stepN/2;t+=stepN)g+=`<line x1="${L}" x2="${W-R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" class="${Math.abs(t)<1e-6?'zero':'grid'}"/><text x="${L-6}" y="${(y(t)+4).toFixed(1)}" text-anchor="end" class="ytx">${pkShort(t)}</text>`;
+  const every=n>16?Math.ceil(n/16):1;
+  cols.forEach((c,i)=>{
+    const x0=L+gw*i,cx=x0+gw/2,sel=selected&&c.key===selected;
+    if(sel)g+=`<rect x="${x0.toFixed(1)}" y="${T}" width="${gw.toFixed(1)}" height="${H-T-B}" class="selband"/>`;
+    g+=`<g class="pk-col" data-pk-col="${c.key}" data-pk-from="${c.from}" data-pk-to="${c.to}"><rect x="${x0.toFixed(1)}" y="${T}" width="${gw.toFixed(1)}" height="${H-T-B}" fill="transparent"/>`;
+    defs.forEach((p,j)=>{
+      const val=series[j][i],bx=cx-bw*defs.length/2+bw*j,y1=y(Math.max(0,val)),y2=y(Math.min(0,val));
+      g+=`<rect x="${bx.toFixed(1)}" y="${y1.toFixed(1)}" width="${(bw-1).toFixed(1)}" height="${Math.max(.5,y2-y1).toFixed(1)}" rx="2" fill="${p.color}"><title>${c.label} · ${p.name} ${pkFmt(val)}</title></rect>`;
+    });
+    g+='</g>';
+    if(i%every===0)g+=`<text x="${cx.toFixed(1)}" y="${H-9}" text-anchor="middle" class="xtx${sel?' sel':''}">${c.label}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" class="pk-svg" preserveAspectRatio="none">${g}</svg>`;
+}
+function pkSeries(trend){
+  const cols=pkCols(trend.from,trend.to);
+  const calcs=cols.map(c=>pkCalc(c.from,c.to));
+  return{cols,calcs,series:PK_SPEC.map((p,j)=>calcs.map(c=>c.pockets[j].net))};
+}
+function pkRenderMain(c,sc){
+  const tr=pkTrendScope(sc),S=pkSeries(tr);
+  const unitTxt=S.cols.length&&S.cols[0].from===S.cols[0].to?'월별':'연도별';
+  const ok=Math.abs(c.diff)<1&&!c.missing.length;
+  const legend=PK_SPEC.map(p=>`<span class="pk-lg"><i style="background:${p.color}"></i>${p.name}</span>`).join('');
+  return `${pkControls(sc)}
+  <div class="pk-scope">선택 기간 <b>${pkScopeLabel(sc)}</b><span>소유자: 전체 기준 · 막대·카드를 누르면 상세 수치로 이동합니다</span></div>
+  <div class="pk-cards">${pkCards(c)}</div>
+  <div class="pk-lower">
+    <div class="pk-panel pk-chartp"><div class="pk-ph"><b>${unitTxt} 남은 돈 (주머니별)</b><div class="pk-legend">${legend}</div></div>${pkChart(S.cols,S.series,tr.selected)}<div class="pk-hint">${pk.mode==='month'?'선택한 달을 포함한 최근 12개월 추이':'선택 기간 추이'} · 막대를 누르면 해당 ${unitTxt==='월별'?'달':'해'}로 이동합니다</div></div>
+    <div class="pk-panel pk-sum">
+      <div class="pk-ph"><b>4개 주머니 합계</b></div>
+      <div class="pk-srow"><span>번 돈</span><b>${pkFmt(c.sumEarn)}</b></div>
+      <div class="pk-srow"><span>쓴 돈</span><b>${pkFmt(c.sumSpend)}</b></div>
+      <div class="pk-srow big"><span>남은 돈</span><b class="${pkCls(c.sumNet)}">${pkFmt(c.sumNet)}</b></div>
+      <div class="pk-check ${ok?'ok':'bad'}" data-pk-check="${ok?'ok':'bad'}">${ok?'✓ 재무 리뷰 총계와 일치':'⚠ 재무 리뷰 총계와 불일치'}<small>재무 리뷰 총계 ${pkFmt(c.grand)} · 차이 ${pkFmt(c.diff)}</small></div>
+      <ul class="pk-notes"><li>부부 → 주식, 부부 외·김봄 → 사업으로 묶음만 옮겼고 금액은 그대로입니다.</li><li>저축은 원본 총계에 포함되지 않아 제외했습니다.</li><li>시세 상승은 연 단위로만 입력되어 한 달 보기에서는 0원입니다.</li></ul>
+    </div>
+  </div>
+  ${c.missing.length?`<div class="pk-warn">원본에서 찾지 못한 행: ${c.missing.join(', ')} — 새 엑셀 구조가 달라졌는지 확인이 필요합니다.</div>`:''}`;
+}
+function pkRenderDetail(c,sc){
+  const p=c.pockets.find(x=>x.id===pk.open);
+  if(!p){pk.view='cards';return pkRenderMain(c,sc)}
+  const tr=pkTrendScope(sc),cols=pkCols(tr.from,tr.to),calcs=cols.map(x=>pkCalc(x.from,x.to));
+  const pi=PK_SPEC.findIndex(x=>x.id===p.id);
+  const share=(x,base)=>base>0&&x>0?`${(x/base*100).toFixed(1)}%`:'';
+  const lineRow=(l,kind,base)=>`<tr class="${kind}"><td class="k">${kind==='earn'?'수입':'지출'}</td><td class="n">${pkEsc(l.label)}${l.tag?`<i>${l.tag}</i>`:''}</td><td class="a ${pkCls(kind==='earn'?l.amount:-l.amount)}">${pkNum(l.amount)}</td><td class="s">${share(l.amount,base)}</td></tr>`;
+  const items=`<table class="pk-tbl"><thead><tr><th>구분</th><th>항목</th><th>금액(원)</th><th>비중</th></tr></thead><tbody>
+    ${p.earnLines.map(l=>lineRow(l,'earn',p.earn)).join('')}
+    <tr class="sub"><td colspan="2">번 돈 합계</td><td class="a">${pkNum(p.earn)}</td><td></td></tr>
+    ${p.spendLines.map(l=>lineRow(l,'spend',p.spend)).join('')}
+    <tr class="sub"><td colspan="2">쓴 돈 합계</td><td class="a">${pkNum(p.spend)}</td><td></td></tr>
+    <tr class="tot"><td colspan="2">남은 돈 (번 돈 − 쓴 돈)</td><td class="a ${pkCls(p.net)}">${pkNum(p.net)}</td><td></td></tr>
+    ${p.refLines.length?`<tr class="refh"><td colspan="4">참고 · 원본 총계에 포함되지 않는 항목 (합계에서 제외)</td></tr>${p.refLines.map(l=>`<tr class="ref"><td class="k">참고</td><td class="n">${pkEsc(l.label)}</td><td class="a">${pkNum(l.amount)}</td><td></td></tr>`).join('')}`:''}
+  </tbody></table>`;
+  const head=`<tr><th class="lh">항목 (원)</th><th class="th2">합계</th>${cols.map(x=>`<th data-pk-col="${x.key}" data-pk-from="${x.from}" data-pk-to="${x.to}" class="ch${tr.selected&&x.key===tr.selected?' sel':''}">${x.label}</th>`).join('')}</tr>`;
+  const rowOf=(label,cls,fn,tot)=>`<tr class="${cls}"><td class="lh">${label}</td><td class="tt ${pkCls(tot)}">${pkNum(tot)}</td>${calcs.map(cc=>`<td class="${pkCls(fn(cc.pockets[pi]))}">${pkNum(fn(cc.pockets[pi]))}</td>`).join('')}</tr>`;
+  const sumLine=(i,sel)=>calcs.reduce((s,cc)=>s+sel(cc.pockets[pi])[i].amount,0);
+  const trend=`<table class="pk-tbl wide"><thead>${head}</thead><tbody>
+    ${p.earnLines.map((l,i)=>rowOf(pkEsc(l.label),'earn',q=>q.earnLines[i].amount,sumLine(i,q=>q.earnLines))).join('')}
+    ${rowOf('번 돈','sub',q=>q.earn,calcs.reduce((s,cc)=>s+cc.pockets[pi].earn,0))}
+    ${p.spendLines.map((l,i)=>rowOf(pkEsc(l.label),'spend',q=>q.spendLines[i]?q.spendLines[i].amount:0,calcs.reduce((s,cc)=>s+(cc.pockets[pi].spendLines[i]?cc.pockets[pi].spendLines[i].amount:0),0))).join('')}
+    ${rowOf('쓴 돈','sub',q=>q.spend,calcs.reduce((s,cc)=>s+cc.pockets[pi].spend,0))}
+    ${rowOf('남은 돈','tot',q=>q.net,calcs.reduce((s,cc)=>s+cc.pockets[pi].net,0))}
+  </tbody></table>`;
+  const mixed=cols.length&&cols[0].from===cols[0].to;
+  const mini=pkChart(cols,[calcs.map(cc=>cc.pockets[pi].earn),calcs.map(cc=>-cc.pockets[pi].spend)],tr.selected,[{name:'번 돈',color:'#3f5ee8'},{name:'쓴 돈(−)',color:'#e0457b'}],{W:610,H:175});
+  return `${pkControls(sc)}
+  <div class="pk-dhead" style="--c:${p.color}"><button class="pk-back" data-pk-back="1">‹ 주머니로 돌아가기</button><div class="pk-dtitle">${pkPouch(p.color,p.earn>0?Math.max(0,p.net)/p.earn:0,p.net<0)}<div><b>${p.name} 주머니</b><small>${pkScopeLabel(sc)} · ${p.desc}</small></div></div>
+    <div class="pk-dk"><div><span>번 돈</span><b>${pkFmt(p.earn)}</b></div><div><span>쓴 돈</span><b>${pkFmt(p.spend)}</b></div><div><span>남은 돈</span><b class="${pkCls(p.net)}">${pkFmt(p.net)}</b></div></div></div>
+  <div class="pk-dbody"><div class="pk-panel pk-d1"><div class="pk-ph"><b>항목별 금액</b><small>선택 기간 합계</small></div><div class="pk-scroll">${items}</div><div class="pk-mini"><div class="pk-ph"><b>${mixed?'월별':'연도별'} 번 돈 · 쓴 돈</b><div class="pk-legend"><span class="pk-lg"><i style="background:#3f5ee8"></i>번 돈</span><span class="pk-lg"><i style="background:#e0457b"></i>쓴 돈 (아래 방향)</span></div></div>${mini}</div></div>
+  <div class="pk-panel pk-d2"><div class="pk-ph"><b>${mixed?'월별':'연도별'} 추이</b><small>${pk.mode==='month'?'선택한 달 포함 최근 12개월':'선택 기간'} · 열 제목을 누르면 해당 기간으로 이동</small></div><div class="pk-scroll">${trend}</div></div></div>`;
+}
+function renderPocket(){
+  const body=document.querySelector('[data-page="pocket"] .page-body');if(!body)return;
+  pkInit();
+  const sc=pkScope(),c=pkCalc(sc.from,sc.to);
+  body.innerHTML=`<div class="pk-root">${pk.view==='detail'?pkRenderDetail(c,sc):pkRenderMain(c,sc)}</div>`;
+  if(!pk.bound){pk.bound=true;pkBind(body)}
+}
+function pkSetCol(from,to){
+  if(from===to){pk.mode='month';pk.y=from.slice(0,4);pk.m=String(Number(from.slice(5,7)))}
+  else{
+    const y=from.slice(0,4);
+    if(y===to.slice(0,4)){pk.mode='year';pk.y=y}
+    else{pk.mode='range';pk.fy=from.slice(0,4);pk.fm=String(Number(from.slice(5,7)));pk.ty=to.slice(0,4);pk.tm=String(Number(to.slice(5,7)))}
+  }
+}
+function pkFixMonth(yKey,mKey){const ms=pkMonthsIn(Number(pk[yKey]));if(!ms.includes(Number(pk[mKey])))pk[mKey]=String(Number(pk[mKey])<ms[0]?ms[0]:ms[ms.length-1])}
+function pkBind(body){
+  body.addEventListener('click',e=>{
+    const t=e.target.closest('[data-pk-mode],[data-pk-unit],[data-pk-step],[data-pk-open],[data-pk-back],[data-pk-col]');if(!t)return;
+    if(t.dataset.pkMode){pk.mode=t.dataset.pkMode}
+    else if(t.dataset.pkUnit){pk.unit=t.dataset.pkUnit}
+    else if(t.dataset.pkStep){
+      const d=Number(t.dataset.pkStep);
+      if(pk.mode==='month'){const k=pkClamp(pkShift(pkKey(pk.y,pk.m),d));pk.y=k.slice(0,4);pk.m=String(Number(k.slice(5,7)))}
+      else if(pk.mode==='year'){const y=Number(pk.y)+d,ys=pkYears();if(y>=ys[0]&&y<=ys[ys.length-1])pk.y=String(y)}
+    }
+    else if(t.dataset.pkOpen){pk.open=t.dataset.pkOpen;pk.view='detail'}
+    else if(t.dataset.pkBack){pk.view='cards';pk.open=null}
+    else if(t.dataset.pkCol){pkSetCol(t.dataset.pkFrom,t.dataset.pkTo)}
+    renderPocket();
+  });
+  body.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-pk-open]')){e.preventDefault();e.target.click()}});
+  body.addEventListener('change',e=>{
+    const s=e.target.closest('[data-pk-sel]');if(!s)return;
+    const a=s.dataset.pkSel;pk[a]=s.value;
+    if(a==='y'||a==='m')pkFixMonth('y','m');
+    if(a==='fy'||a==='fm')pkFixMonth('fy','fm');
+    if(a==='ty'||a==='tm')pkFixMonth('ty','tm');
+    renderPocket();
+  });
+}
+window.pocketDashboard={calc:pkCalc,val:pkVal,spec:PK_SPEC,state:pk,render:renderPocket};
+
+const renderers={pocket:renderPocket,momPlan:renderMomPlan,review:renderReview,review13:renderReview,reviewItem:renderReviewItemSafe,chartLabor:renderReviewItemSafe,chartBusiness:renderReviewItemSafe,chartStock:renderReviewItemSafe,chartRealEstate:renderReviewItemSafe,netWorth:renderNetWorth,trend:renderTrend,trend13:renderTrend13,summary:renderSummaryMonthly,hierarchy:renderHierarchy,hierarchyList:renderHierarchyList};
 function renderPage(id){destroyCharts();renderers[id]?.()}
-function setPage(id){if(!renderers[id])return;state.page=id;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.dataset.page===id));document.querySelectorAll('[data-page-target]').forEach(b=>b.classList.toggle('active',b.dataset.pageTarget===id));renderPage(id)}
+function setPage(id){if(!renderers[id])return;state.page=id;document.getElementById('RAW_FINANCE_DASHBOARD_V2')?.toggleAttribute('data-pk-on',id==='pocket');document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.dataset.page===id));document.querySelectorAll('[data-page-target]').forEach(b=>b.classList.toggle('active',b.dataset.pageTarget===id));renderPage(id)}
 function setOwner(owner){state.owner=owner;applyFilters()}
 const DASHBOARD_DESIGN_WIDTH=1920,DASHBOARD_DESIGN_HEIGHT=984;
 function fitDashboardToViewport(){const viewport=document.getElementById('dashboardViewport'),app=document.getElementById('RAW_FINANCE_DASHBOARD_V2');if(!viewport||!app)return 1;const viewportWidth=Math.max(1,viewport.clientWidth||window.innerWidth||DASHBOARD_DESIGN_WIDTH),viewportHeight=Math.max(1,viewport.clientHeight||window.innerHeight||DASHBOARD_DESIGN_HEIGHT),fitZoom=Math.min(viewportWidth/DASHBOARD_DESIGN_WIDTH,viewportHeight/DASHBOARD_DESIGN_HEIGHT),safeZoom=Math.max(.001,Math.min(fitZoom,1));app.style.zoom=String(safeZoom);app.style.width='var(--design-width)';app.style.height='var(--design-height)';app.style.setProperty('--dashboard-zoom',String(safeZoom));app.style.transform='none';app.dataset.viewportZoom=safeZoom.toFixed(6);return safeZoom}
