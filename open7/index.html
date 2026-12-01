@@ -8,6 +8,7 @@ table{border-collapse:collapse;width:100%;margin-top:20px}td,th{border-bottom:1p
 </style></head><body>
 <h1>7개 주소 한 번에 열기 (같은 창 · 각각 다른 탭)</h1>
 <button id="go">7개 탭 모두 열기</button>
+<button id="nx" style="display:none;margin-left:8px;background:#cfe8ff"></button>
 <div id="msg"></div>
 <p style="font-size:13px;color:#555">주소창 오른쪽에 팝업 차단 표시가 뜨면 "항상 허용"을 선택한 뒤 버튼을 다시 눌러 주세요.</p>
 <table id="t"><tr><th>번호</th><th>이름</th><th>주소</th></tr></table>
@@ -22,9 +23,29 @@ var L=[
 ["6 자산·투자 현황","https://ace2013sk-debug.github.io/asset-dashboard/index.html"]];
 var t=document.getElementById('t');
 L.forEach(function(x,i){var r=t.insertRow();r.insertCell().textContent=i+1;r.insertCell().textContent=x[0];var c=r.insertCell();var a=document.createElement('a');a.href=x[1];a.target='_blank';a.textContent=x[1];c.appendChild(a)});
+var done={};
+function openOne(i){var w=window.open(L[i][1],'_blank');if(w){done[i]=1;return true}return false}
+function refresh(){
+  var left=[];L.forEach(function(x,i){if(!done[i])left.push(i);
+    var st=document.getElementById('st'+i);if(st)st.textContent=done[i]?'열림':'대기'});
+  var m=document.getElementById('msg'),n=document.getElementById('nx');
+  if(!left.length){m.textContent='7개 탭을 모두 열었습니다.';m.style.color='#060';n.style.display='none';return}
+  n.style.display='inline-block';n.textContent='남은 '+left.length+'개 중 다음 탭 열기 ('+L[left[0]][0]+')';
+  m.style.color='#b00';
+}
+L.forEach(function(x,i){var r=t.rows[i+1];var c=r.insertCell();c.id='st'+i;c.textContent='대기';
+  var d=r.insertCell();var b=document.createElement('button');b.textContent='열기';b.style.cssText='font-size:13px;padding:4px 10px;border-width:2px';
+  b.onclick=function(){openOne(i);refresh()};d.appendChild(b)});
+t.rows[0].insertCell().textContent='상태';t.rows[0].insertCell().textContent='개별';
 document.getElementById('go').onclick=function(){
   var fail=0;
-  L.forEach(function(x){var w=window.open(x[1],'_blank');if(!w)fail++});
-  document.getElementById('msg').textContent=fail?('팝업이 차단되어 '+fail+'개가 열리지 않았습니다. 팝업 허용 후 다시 눌러 주세요.'):'';
+  L.forEach(function(x,i){if(!done[i]&&!openOne(i))fail++});
+  refresh();
+  if(fail)document.getElementById('msg').textContent='브라우저가 한 번의 클릭으로 여러 탭 열기를 차단해 '+fail+'개가 열리지 않았습니다. 아래 "다음 탭 열기"를 눌러 하나씩 열거나, 주소창 오른쪽 팝업 차단 표시에서 "항상 허용" 선택 후 위 버튼을 다시 눌러 주세요.';
 };
+document.getElementById('nx').onclick=function(){
+  for(var i=0;i<L.length;i++){if(!done[i]){openOne(i);break}}
+  refresh();
+};
+refresh();
 </script></body></html>
