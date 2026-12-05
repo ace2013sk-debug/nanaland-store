@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뱅크샐러드 내역 파일 받기 안내 | 나나랜드</title>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Black+Han+Sans&family=Jua&family=Do+Hyeon&family=Gowun+Dodum&family=Gamja+Flower&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#8a5cf0; --purple-d:#6c3fd1; --bar:#ab7de6;
+  --lav:#e8dcff; --lav-soft:#faf7ff; --lav-line:#e3dafc;
+  --mint:#d5f5ea; --mint-d:#1f9d78; --yellow:#fff2c2; --hl:#ffe27a;
+  --pink:#ffdcea; --pink-soft:#fff5f8; --pink-d:#d6336c;
+  --ink:#222; --sub:#555; --need:#d92d20;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Gowun Dodum","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:#fff;line-height:1.7;font-size:16px}
+a{color:inherit}
+ul,ol{padding-left:20px;margin:6px 0}
+/* top bar */
+.bar{background:var(--bar);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;position:sticky;top:0;z-index:5}
+.ava{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--purple);display:flex;align-items:center;justify-content:center;font-weight:800;font-family:"Jua",sans-serif}
+.bar b{font-family:"Jua",sans-serif;font-weight:400;font-size:18px}
+.bar span.s{margin-left:auto;font-size:12px;opacity:.9}
+.wrap{max-width:780px;margin:0 auto;padding:16px 16px 80px}
+/* hero */
+.hero{background:linear-gradient(180deg,#cfc3fb,#f7cbe5);border-radius:22px;padding:44px 18px 40px;text-align:center;margin-bottom:18px}
+.hero .en{font-family:"Kaushan Script","Brush Script MT",cursive;font-style:italic;font-size:clamp(30px,9vw,46px);color:#111;line-height:1.15}
+.hero h1{font-family:"Black Han Sans","Malgun Gothic",sans-serif;font-weight:400;font-size:clamp(26px,7vw,36px);line-height:1.35;margin:14px 0 10px;letter-spacing:-.5px}
+.hero p{font-family:"Jua",sans-serif;font-size:17px;color:#444}
+.free{display:inline-block;background:#222;color:var(--hl);font-family:"Black Han Sans",sans-serif;font-size:14px;border-radius:999px;padding:3px 14px;margin-bottom:12px}
+/* warn */
+.warn{border:3px solid var(--pink-d);border-radius:18px;background:var(--pink-soft);padding:20px 20px;margin:0 0 22px}
+.warn b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:21px;color:var(--pink-d);margin-bottom:6px}
+.warn li{font-size:15px;color:var(--sub);margin-bottom:4px}
+.warn u{text-decoration:none;background:linear-gradient(transparent 60%,var(--hl) 60%);font-weight:800}
+.need{color:var(--need);font-weight:700}
+/* toc */
+.toc{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.toc a{display:block;border:2px solid var(--lav-line);background:#fff;border-radius:999px;padding:5px 14px;text-decoration:none;font-family:"Jua",sans-serif;font-size:15px;color:var(--purple-d)}
+.sec-title{font-family:"Do Hyeon",sans-serif;font-weight:400;letter-spacing:3px;font-size:14px;color:var(--purple-d);margin:30px 0 8px}
+/* summary tiles */
+.pg3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pn{border-radius:20px 20px 20px 4px;padding:18px 8px 16px;text-align:center}
+.pn b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:32px;line-height:1.15}
+.pn p{font-family:"Gamja Flower",sans-serif;font-size:18px;line-height:1.3;margin-top:4px}
+.c1{background:var(--lav)}.c2{background:var(--mint)}.c3{background:var(--yellow)}
+.path{margin-top:12px;background:#222;color:#fff;border-radius:18px;padding:16px 18px;font-family:"Jua",sans-serif;font-size:17px}
+.path b{color:var(--hl);font-weight:400}
+/* cards & steps */
+.mc{border:2px solid #eee;border-radius:20px;padding:20px;margin:0 0 24px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.mh{display:flex;align-items:center;gap:12px;margin:34px 0 12px}
+.no{color:#fff;border-radius:12px;font-family:"Black Han Sans",sans-serif;font-size:16px;padding:6px 12px;background:var(--purple-d)}
+.mh h2{font-family:"Do Hyeon","Malgun Gothic",sans-serif;font-weight:400;font-size:24px;line-height:1.3}
+.step{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media(min-width:640px){.step{grid-template-columns:1fr 240px}}
+.tag{font-size:13px;color:#777}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+th,td{border:1px solid var(--lav-line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--lav);font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:15px}
+.check{list-style:none;padding:0}
+.check li::before{content:"☐ ";color:var(--purple)}
+.box{border:1px solid var(--lav-line);background:var(--lav-soft);border-radius:10px;padding:14px 16px;font-size:14.5px;margin:10px 0}
+.box b{color:var(--purple-d)}
+/* faq as Q/A */
+.qa{margin-bottom:12px}
+.qa summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:14px 18px;background:var(--mint);border-radius:12px;font-family:"Jua",sans-serif;font-size:17px}
+.qa[open] summary{border-radius:12px 12px 0 0}
+.qa summary::-webkit-details-marker{display:none}
+.qa .ic{flex:0 0 26px;height:26px;border-radius:50%;background:#222;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:"Gowun Dodum",sans-serif}
+.qa .an{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;background:#f3ecff;border-radius:0 0 12px 12px;font-size:15px}
+.qa .an .ic{background:var(--purple)}
+.mn{margin:12px 0}
+.mn summary{cursor:pointer;font-family:"Jua",sans-serif;font-size:16px;padding:12px 14px;border:2px dashed #cdb8f5;border-radius:14px;background:var(--lav-soft);color:var(--purple-d);list-style:none}
+.mn p{margin-top:10px;font-size:15px}
+/* phone mockups */
+.phone{width:220px;margin:0 auto;border:3px solid #2b2b3a;border-radius:26px;background:#fff;overflow:hidden;box-shadow:0 6px 18px rgba(80,50,140,.18);font-size:12.5px;color:#222;font-family:"Malgun Gothic",sans-serif}
+.phone .top{height:38px;background:#f3f0fa;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-weight:700;border-bottom:1px solid #e6e0f3}
+.phone .body{padding:10px 12px;min-height:190px}
+.phone .row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f0edf6}
+.phone .bar2{height:9px;background:#e9e4f4;border-radius:5px;margin:8px 0}
+.phone .bar2.s{width:60%}
+.phone .tabs{display:flex;border-top:1px solid #e6e0f3;background:#fbf9ff}
+.phone .tabs span{flex:1;text-align:center;padding:9px 0;color:#8a84a0}
+.hl{outline:3px solid var(--pink-d);outline-offset:2px;border-radius:8px;position:relative}
+.hl::after{content:"여기";position:absolute;top:-11px;right:-6px;background:var(--pink-d);color:#fff;font-size:10px;padding:1px 7px;border-radius:8px}
+.field{border:1px solid #d7cff0;border-radius:8px;padding:8px;margin:6px 0;color:#8a84a0}
+.btn{background:var(--purple);color:#fff;text-align:center;padding:9px;border-radius:9px;margin-top:10px;font-weight:700}
+.cap{text-align:center;font-family:"Gamja Flower",sans-serif;color:var(--sub);font-size:17px;margin-top:6px}
+.sheet{border:1px solid #d7cff0;border-radius:6px;overflow:hidden}
+.sheet .cols{display:grid;grid-template-columns:repeat(4,1fr);background:var(--lav);font-size:11px;text-align:center}
+.sheet .cols span{padding:4px 0;border-right:1px solid #d7cff0}
+.sheet .cells{display:grid;grid-template-columns:repeat(4,1fr)}
+.sheet .cells i{height:16px;border-right:1px solid #f0edf6;border-bottom:1px solid #f0edf6}
+.sheet-tabs{display:flex;gap:4px;margin-top:6px;font-size:11px}
+.sheet-tabs span{padding:3px 8px;border:1px solid #d7cff0;border-radius:6px 6px 0 0;background:#fff}
+.sheet-tabs .on{background:var(--lav);font-weight:700}
+footer{margin-top:44px;font-size:13px;color:#777;border-top:2px solid #eee;padding-top:18px}
+footer a{color:var(--purple-d)}
+.gift{background:linear-gradient(180deg,#cfc3fb,#f7cbe5);border-radius:18px;padding:18px;text-align:center;font-family:"Jua",sans-serif;font-size:17px;margin-top:30px}
+.gift a{display:inline-block;margin-top:8px;background:#222;color:#fff;border-radius:999px;padding:8px 20px;text-decoration:none;font-size:15px}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="ava">나</div>
+  <b>나나랜드</b>
+  <span class="s">구매 고객 무료 증정</span>
+</div>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="free">무료 증정</span>
+  <div class="en">Banksalad Guide</div>
+  <h1>뱅크샐러드에서<br>내역 파일 받는 방법</h1>
+  <p>에이전트에 넣을 RAW DATA(엑셀 파일)를 받는 순서예요</p>
+</header>
+
+<div class="warn">
+  <b>먼저 확인해 주세요</b>
+  <ul>
+    <li>이 안내는 뱅크샐러드 공식 매뉴얼이 아니며, 뱅크샐러드와 관계없는 <u>비공식 사용 안내</u>입니다.</li>
+    <li>그림은 이해를 돕기 위한 <u>예시 화면(일러스트)</u>입니다. 실제 앱의 색상·글자·위치와 다를 수 있습니다.</li>
+    <li>확인 기준일: 2026-11-20. 앱이 업데이트되면 메뉴 이름과 위치가 바뀔 수 있습니다.</li>
+    <li>빨간색 <span class="need">[확인 필요]</span>는 아직 실제 화면으로 확인되지 않은 부분입니다.</li>
+  </ul>
+</div>
+
+<div class="sec-title">INDEX</div>
+<ul class="toc">
+  <li><a href="#prep">준비</a></li>
+  <li><a href="#s1">1. 앱 확인</a></li>
+  <li><a href="#s2">2. 가계부 열기</a></li>
+  <li><a href="#s3">3. 파일로 받기</a></li>
+  <li><a href="#s4">4. 기간 선택</a></li>
+  <li><a href="#s5">5. 이메일·비밀번호</a></li>
+  <li><a href="#s6">6. 파일 열기</a></li>
+  <li><a href="#long">1년 넘는 기간</a></li>
+  <li><a href="#sort">분류 점검</a></li>
+  <li><a href="#faq">문제 해결</a></li>
+  <li><a href="#safe">보안 주의</a></li>
+</ul>
+
+<div class="sec-title">AT A GLANCE</div>
+<div class="pg3">
+  <div class="pn c1"><b>1년</b><p>한 번에 받는 최대 기간</p></div>
+  <div class="pn c2"><b>2개</b><p>파일 안의 시트</p></div>
+  <div class="pn c3"><b>6단계</b><p>앱 확인부터 파일 열기까지</p></div>
+</div>
+<div class="path">핵심 경로 ▶ 뱅크샐러드 앱 → <b>[가계부]</b> → 상단 <b>톱니바퀴</b> → <b>[파일로 받기]</b></div>
+
+<div class="mh" id="prep"><span class="no" style="background:var(--mint-d)">준비</span><h2>준비물</h2></div>
+<div class="mc">
+  <ul class="check">
+    <li>뱅크샐러드 앱이 설치된 휴대폰 (자산이 이미 연결되어 있어야 내역이 쌓입니다)</li>
+    <li>파일을 받을 이메일 주소</li>
+    <li>엑셀 파일에 걸 비밀번호 (잊지 않도록 메모해 두세요)</li>
+    <li>엑셀을 열 수 있는 PC 또는 휴대폰 앱</li>
+  </ul>
+  <p class="tag" style="margin-top:8px">자산 연결과 가입 방법은 앱 안내를 따라 주세요. 연결이 많을수록 내역이 빠짐없이 쌓입니다. <span class="need">[확인 필요: 연결 화면 절차]</span></p>
+</div>
+
+<div class="mh" id="s1"><span class="no">1</span><h2>앱을 최신 버전으로 맞추기</h2></div>
+<div class="mc step">
+  <div>
+    <p>기간을 직접 고르는 기능은 아래 버전 이상에서만 쓸 수 있어요. 이전 버전이면 스토어에서 업데이트해 주세요.</p>
+    <table>
+      <tr><th>기기</th><th>필요한 버전</th></tr>
+      <tr><td>iPhone (iOS)</td><td>26.32.0 이상</td></tr>
+      <tr><td>Android</td><td>26.34.0 이상</td></tr>
+    </table>
+    <p class="tag">출처: 뱅크샐러드 고객센터 「내 자산 정보를 엑셀로 내보낼 수 있나요?」</p>
+  </div>
+  <div>
+    <div class="phone">
+      <div class="top"><span>설정</span><span></span></div>
+      <div class="body">
+        <div class="row"><span>알림</span><span>›</span></div>
+        <div class="row hl"><span>앱 버전</span><span>최신 확인</span></div>
+        <div class="row"><span>고객센터</span><span>›</span></div>
+      </div>
+    </div>
+    <div class="cap">예시 · 버전 확인 위치는 <span class="need">[확인 필요]</span></div>
+  </div>
+</div>
+
+<div class="mh" id="s2"><span class="no" style="background:var(--mint-d)">2</span><h2>[가계부] 화면 열기</h2></div>
+<div class="mc step">
+  <div>
+    <ol>
+      <li>뱅크샐러드 앱을 엽니다.</li>
+      <li>화면 아래 메뉴에서 <b>[가계부]</b>를 누릅니다.</li>
+    </ol>
+    <p class="tag">아래 메뉴 구성은 앱 버전에 따라 다를 수 있어요.</p>
+  </div>
+  <div>
+    <div class="phone">
+      <div class="top"><span>홈</span></div>
+      <div class="body"><div class="bar2"></div><div class="bar2 s"></div><div class="bar2"></div><div class="bar2 s"></div></div>
+      <div class="tabs"><span>홈</span><span>자산</span><span class="hl">가계부</span><span>전체</span></div>
+    </div>
+    <div class="cap">예시 화면</div>
+  </div>
+</div>
+
+<div class="mh" id="s3"><span class="no" style="background:#e08a00">3</span><h2>톱니바퀴 → [파일로 받기]</h2></div>
+<div class="mc step">
+  <div>
+    <ol>
+      <li>[가계부] 화면 위쪽의 <b>톱니바퀴 모양</b> 아이콘을 누릅니다.</li>
+      <li>메뉴에서 <b>[파일로 받기]</b>를 누릅니다.</li>
+      <li>화면의 안내에 따라 정보를 입력하고 이어서 진행합니다.</li>
+    </ol>
+    <details class="mn">
+      <summary>예전 버전에서는 이렇게 보일 수 있어요</summary>
+      <p>일부 안내에는 <b>홈 → 오른쪽 위 메뉴 → 설정 → [데이터 내보내기] → [파일로 받기]</b> 순서로 나와 있어요. 앱 버전에 따라 다르니, 위 경로에서 보이지 않으면 이 경로를 찾아보세요.</p>
+    </details>
+  </div>
+  <div>
+    <div class="phone">
+      <div class="top"><span>가계부</span><span class="hl">⚙</span></div>
+      <div class="body">
+        <div class="row"><span>이번 달 지출</span><span>●●●</span></div>
+        <div class="bar2"></div><div class="bar2 s"></div>
+      </div>
+    </div>
+    <div class="cap">① 톱니바퀴 누르기</div>
+    <div class="phone" style="margin-top:12px">
+      <div class="top"><span>설정</span></div>
+      <div class="body">
+        <div class="bar2 s"></div>
+        <div class="row hl"><span>파일로 받기</span><span>›</span></div>
+        <div class="bar2"></div>
+      </div>
+    </div>
+    <div class="cap">② [파일로 받기] 누르기<br><span class="need">[확인 필요]</span> 주변 메뉴</div>
+  </div>
+</div>
+
+<div class="mh" id="s4"><span class="no" style="background:#d6336c">4</span><h2>받을 기간 고르기</h2></div>
+<div class="mc step">
+  <div>
+    <ul>
+      <li>시작일과 종료일을 직접 고릅니다.</li>
+      <li><b>한 번에 최대 1년</b>까지 고를 수 있어요.</li>
+      <li>에이전트에 넣을 기간을 먼저 정하고 고르세요. 예: 올해 1월 1일 ~ 12월 31일</li>
+    </ul>
+    <p class="tag">1년을 넘는 기간은 아래 「1년 넘는 기간 받기」를 보세요.</p>
+    <p class="need">[확인 필요] 기간 선택 화면의 실제 문구와 버튼 이름</p>
+  </div>
+  <div>
+    <div class="phone">
+      <div class="top"><span>기간 선택</span></div>
+      <div class="body">
+        <div class="field">시작일 &nbsp; 2026.01.01</div>
+        <div class="field">종료일 &nbsp; 2026.12.31</div>
+        <p style="color:#8a84a0;font-size:11px;margin:6px 0">한 번에 최대 1년까지</p>
+        <div class="btn hl">다음</div>
+      </div>
+    </div>
+    <div class="cap">예시 화면</div>
+  </div>
+</div>
+
+<div class="mh" id="s5"><span class="no" style="background:var(--mint-d)">5</span><h2>이메일과 비밀번호 정하기</h2></div>
+<div class="mc step">
+  <div>
+    <ol>
+      <li>파일을 받을 <b>이메일 주소</b>를 입력합니다.</li>
+      <li>엑셀 파일을 열 때 쓸 <b>비밀번호</b>를 정합니다.</li>
+      <li>완료 안내가 나오면 끝나요. 파일은 보통 입력한 이메일로 전달됩니다.</li>
+    </ol>
+    <div class="box">비밀번호를 잊으면 파일을 열 수 없어요. 안전한 곳에 적어 두고 다른 사람에게 알려주지 마세요. 분실 시에는 다시 받기를 해야 할 수 있습니다.</div>
+    <p class="need">[확인 필요] 비밀번호 규칙(글자 수, 특수문자), 파일 전달 방식(이메일/앱 저장), 전달까지 걸리는 시간</p>
+  </div>
+  <div>
+    <div class="phone">
+      <div class="top"><span>파일 받기</span></div>
+      <div class="body">
+        <div class="field">이메일 주소</div>
+        <div class="field">엑셀 파일 비밀번호</div>
+        <div class="btn hl">완료</div>
+      </div>
+    </div>
+    <div class="cap">예시 화면</div>
+  </div>
+</div>
+
+<div class="mh" id="s6"><span class="no">6</span><h2>받은 파일 열고 확인하기</h2></div>
+<div class="mc step">
+  <div>
+    <ol>
+      <li>메일에 첨부된 엑셀 파일을 저장합니다. 메일이 안 보이면 스팸함도 확인하세요.</li>
+      <li>파일을 열고 5단계에서 정한 비밀번호를 입력합니다.</li>
+      <li>아래 두 시트가 있는지 확인합니다.</li>
+    </ol>
+    <table>
+      <tr><th>시트</th><th>들어 있는 내용</th></tr>
+      <tr><td>뱅샐현황</td><td>고객 정보, 최근 1년 현금흐름, 재무현황(자산·부채·순자산), 보험·투자·대출 현황</td></tr>
+      <tr><td>가계부 내역</td><td>기간 내 수입·지출·이체 내역. 열 순서: 날짜, 시간, 타입, 대분류, 소분류, 내용, 금액, 화폐, 결제수단, 메모</td></tr>
+    </table>
+    <p class="tag">시트 구성과 열 이름은 2026년 7월에 받은 실제 파일 기준이에요. 앱 버전에 따라 달라질 수 있어요.</p>
+    <div class="box"><b>확인 체크</b>
+      <ul class="check">
+        <li>두 시트가 모두 보인다</li>
+        <li>가계부 내역의 첫 날짜와 마지막 날짜가 고른 기간과 맞다</li>
+        <li>내역이 비어 있지 않다</li>
+      </ul>
+    </div>
+  </div>
+  <div>
+    <div class="phone" style="width:230px">
+      <div class="top"><span>엑셀</span></div>
+      <div class="body">
+        <div class="sheet">
+          <div class="cols"><span>날짜</span><span>타입</span><span>내용</span><span>금액</span></div>
+          <div class="cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="sheet-tabs"><span>뱅샐현황</span><span class="on">가계부 내역</span></div>
+      </div>
+    </div>
+    <div class="cap">예시 · 열 일부만 표시</div>
+  </div>
+</div>
+
+<div class="mh" id="long"><span class="no" style="background:#e08a00">+</span><h2>1년 넘는 기간 받기</h2></div>
+<div class="mc">
+  <p>한 번에 받을 수 있는 기간이 최대 1년이라, 더 긴 기간은 나누어 여러 번 받아요.</p>
+  <table>
+    <tr><th>받는 순서</th><th>기간 예시</th><th>파일 이름 예시</th></tr>
+    <tr><td>1회</td><td>2025.01.01 ~ 2025.12.31</td><td>뱅샐_2025.xlsx</td></tr>
+    <tr><td>2회</td><td>2026.01.01 ~ 2026.12.31</td><td>뱅샐_2026.xlsx</td></tr>
+  </table>
+  <p class="tag">기간이 겹치지 않게 나누면 나중에 합칠 때 중복이 생기지 않아요. 에이전트가 여러 파일을 한 번에 받는지는 상품 안내를 따라 주세요. <span class="need">[확인 필요: 상품별 업로드 방법]</span></p>
+</div>
+
+<div class="mh" id="sort"><span class="no" style="background:#d6336c">✓</span><h2>에이전트에 넣기 전, 분류 점검</h2></div>
+<div class="mc">
+  <p>앱은 거래를 <b>수입·지출·이체</b>로 자동으로 나누지만, 그 돈이 어디서 와서 왜 나갔는지까지는 알기 어려워요. 분류가 실제와 다르면 에이전트의 합계도 달라질 수 있으니, <b>처음 받은 파일</b>은 꼭 한 번 훑어보세요.</p>
+
+  <table>
+    <tr><th>이런 것을 찾으세요</th><th>맞는 구분</th></tr>
+    <tr><td><b>① 큰 입금이 이체에 있어요</b><br>월급, 부업 정산금, 판매대금</td><td>수입</td></tr>
+    <tr><td><b>② 내 돈 옮기기가 지출에 있어요</b><br>적금·청약 납입, 내 통장 간 이동, 현금 인출</td><td>이체</td></tr>
+    <tr><td><b>③ 항목이 엉뚱해요</b><br>대출 상환금·관리비·보험료·구독료가 투자, 보험, 미분류 등에 섞임</td><td>실제 쓴 곳의 항목</td></tr>
+    <tr><td><b>④ 같은 요금이 두 번 이상 있어요</b><br>교통요금이 카드와 통장에 따로 기록, 같은 환불이 반복</td><td>한 번만 계산</td></tr>
+    <tr><td><b>⑤ 내 살림 돈이 아니에요</b><br>모임 회비, 대신 관리하는 돈, 받아서 바로 전달한 돈</td><td>수입·지출에서 분리</td></tr>
+    <tr><td><b>⑥ 같은 곳인데 분류가 달라요</b><br>같은 이름의 거래가 달마다 다른 항목</td><td>하나로 통일</td></tr>
+  </table>
+
+  <div class="box"><b>엑셀에서 빠르게 찾는 법</b> (「가계부 내역」 시트)
+    <ol>
+      <li>첫 줄(머리글)에 <b>필터</b>를 켭니다.</li>
+      <li><b>타입 = 이체</b>만 보고 <b>금액</b>이 큰 순서로 정렬해 월급 같은 입금을 찾습니다. (①)</li>
+      <li><b>타입 = 지출</b>에서 <b>대분류 = 금융, 미분류</b>를 골라 <b>내용</b>을 읽어 봅니다. (②③)</li>
+      <li><b>내용</b>이나 <b>대분류 = 교통</b>으로 모아, 금액 합계가 겹치는 기록이 있는지 날짜를 며칠 앞뒤로 비교합니다. (④)</li>
+    </ol>
+  </div>
+
+  <div class="box"><b>바로잡을 때</b>
+    <ul>
+      <li>원본 파일은 그대로 두고 <b>복사본</b>에서 고치세요.</li>
+      <li>지우기보다는 <b>분류를 바꾸는 것</b>을 권해요. 지우면 나중에 대조하기 어려워요.</li>
+      <li>앱에서도 내역의 카테고리를 바꿀 수 있어요. 처음 한 번 정리한 뒤에는 일주일에 한 번 정도 확인하면 좋아요.</li>
+    </ul>
+    <p class="need">[확인 필요] 앱의 분류 수정 메뉴 위치, 고친 내용이 다음에 받는 파일에 반영되는지, 같은 거래에 한꺼번에 적용되는지</p>
+  </div>
+
+  <ul class="check">
+    <li>월급과 부수입이 수입에 있다</li>
+    <li>적금·내 계좌 이동이 지출에 없다</li>
+    <li>금융·미분류 항목의 내용을 확인했다</li>
+    <li>중복 기록과 내 살림이 아닌 돈을 걸러냈다</li>
+  </ul>
+  <p class="tag" style="margin-top:8px">분류 점검 안내 추가일: 2026-11-28. 위 사례는 자주 살펴볼 점을 정리한 것이며, 모든 파일에 같은 문제가 있다는 뜻은 아니에요.</p>
+</div>
+
+<div class="mh" id="faq"><span class="no" style="background:var(--mint-d)">Q&amp;A</span><h2>문제 해결</h2></div>
+<details class="qa"><summary><span class="ic">Q</span>[파일로 받기]가 안 보여요</summary>
+  <div class="an"><span class="ic">A</span><div>앱이 최신 버전인지 확인하세요. 그래도 안 보이면 3단계의 예전 경로(홈 → 메뉴 → 설정 → 데이터 내보내기)를 확인하세요.</div></div></details>
+<details class="qa"><summary><span class="ic">Q</span>기간을 고르는 칸이 없어요</summary>
+  <div class="an"><span class="ic">A</span><div>기간 선택은 iOS 26.32.0 이상, Android 26.34.0 이상에서 가능합니다. 앱을 업데이트해 주세요.</div></div></details>
+<details class="qa"><summary><span class="ic">Q</span>메일이 오지 않아요</summary>
+  <div class="an"><span class="ic">A</span><div>스팸함과 이메일 주소 오타를 확인하세요. 계속 오지 않으면 다시 받아 보시고, 해결되지 않으면 앱 내 고객센터로 문의하세요. <span class="need">[확인 필요: 공식 해결 방법]</span></div></div></details>
+<details class="qa"><summary><span class="ic">Q</span>비밀번호가 생각나지 않아요</summary>
+  <div class="an"><span class="ic">A</span><div>공식 복구 방법은 확인되지 않았어요. 새 비밀번호를 정해 파일을 다시 받는 방법을 권합니다. <span class="need">[확인 필요]</span></div></div></details>
+<details class="qa"><summary><span class="ic">Q</span>내역이 일부 빠져 있어요</summary>
+  <div class="an"><span class="ic">A</span><div>연결되지 않은 자산의 거래는 기록되지 않아요. 사용하는 은행·카드를 모두 연결했는지 확인하고, 앱의 가계부에서도 같은 내역이 보이는지 대조해 보세요.</div></div></details>
+<details class="qa"><summary><span class="ic">Q</span>뱅크샐러드 문의는 어디로 하나요?</summary>
+  <div class="an"><span class="ic">A</span><div>뱅크샐러드 앱 내 고객센터, 또는 hello@banksalad.com 으로 문의하세요.</div></div></details>
+
+<div class="mh" id="safe"><span class="no" style="background:#d6336c">!</span><h2>개인정보·보안 주의</h2></div>
+<div class="warn">
+  <ul>
+    <li>받은 파일에는 계좌·카드 이용 내역 등 민감한 금융 정보가 들어 있어요. 다른 사람에게 보내거나 공개된 곳에 올리지 마세요.</li>
+    <li>비밀번호는 메일 본문이나 메신저로 함께 보내지 마세요.</li>
+    <li>사용이 끝난 파일은 정리하고, 공용 PC에 남기지 마세요.</li>
+    <li>출처가 불분명한 파일·링크는 열지 마세요. 금융기관을 사칭해 정보를 요구하면 보이스피싱을 의심하세요.</li>
+  </ul>
+</div>
+
+<div class="gift">
+  파일을 받았다면 이제 에이전트에 넣어 볼까요?<br>
+  <a href="https://ace2013sk-debug.github.io/nanaland-store/" target="_blank" rel="noopener">나나랜드 스토어 보기</a>
+</div>
+
+<footer>
+  <p><b>참고한 자료</b></p>
+  <ul>
+    <li><a href="https://help.banksalad.com/207" target="_blank" rel="noopener">뱅크샐러드 고객센터: 내 자산 정보를 엑셀로 내보낼 수 있나요?</a></li>
+    <li><a href="https://www.banksalad.com/customer-safety" target="_blank" rel="noopener">뱅크샐러드 고객안심센터</a></li>
+    <li><a href="https://www.banksalad.com/articles/%EA%B0%80%EA%B3%84%EB%B6%80%EC%96%B4%ED%94%8C-%EC%B6%94%EC%B2%9C-%EC%93%B0%EB%8A%94%EB%B2%95-%EB%8F%88%EA%B4%80%EB%A6%AC" target="_blank" rel="noopener">뱅크샐러드 블로그: 가계부 잘 쓰는 법(분류 수정·점검)</a></li>
+  </ul>
+  <p style="margin-top:8px">이 문서는 뱅크샐러드와 관계없는 비공식 안내이며, 화면은 설명을 위해 새로 그린 예시입니다. 뱅크샐러드는 해당 회사의 상표입니다.</p>
+</footer>
+
+</div>
+</body>
+</html>
