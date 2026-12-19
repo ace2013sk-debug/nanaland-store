@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko">
-<head><meta property="og:type" content="website"><meta property="og:title" content="3-1. 복제 가계부"><meta property="og:description" content="재무 리뷰 대시보드 · 2019.01 ~ 2026.11"><meta property="og:image" content="https://ace2013sk-debug.github.io/nanaland-store/clone-3-1/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://ace2013sk-debug.github.io/nanaland-store/clone-3-1/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ace2013sk-debug.github.io/nanaland-store/clone-3-1/og-image.png"><meta data-standalone-images="jihye-plan">
+<head><meta property="og:type" content="website"><meta property="og:title" content="지혜의 주머니 가계부"><meta property="og:description" content="재무 리뷰 대시보드 · 2019.01 ~ 2026.11"><meta property="og:image" content="https://ace2013sk-debug.github.io/nanaland-store/clone-3-1/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://ace2013sk-debug.github.io/nanaland-store/clone-3-1/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ace2013sk-debug.github.io/nanaland-store/clone-3-1/og-image.png"><meta data-standalone-images="jihye-plan">
 <style id="full-page-fit-no-scrollbars-contract">html,body,.dashboard-viewport,.dashboard-viewport>.app,.dashboard-viewport>.app *{scrollbar-width:none;-ms-overflow-style:none}.dashboard-viewport::-webkit-scrollbar,.dashboard-viewport>.app::-webkit-scrollbar,.dashboard-viewport>.app *::-webkit-scrollbar{display:none;width:0;height:0}/* ===== 주머니 대시보드 ===== */
 #RAW_FINANCE_DASHBOARD_V2[data-pk-on] .top .filters{visibility:hidden}
 .pk-root{height:100%;display:flex;flex-direction:column;gap:8px;min-height:0;font-size:13px;color:var(--ink)}
@@ -128,7 +128,7 @@
 </style>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>3-1. 복제 가계부</title>
+  <title>지혜의 주머니 가계부</title>
   <script data-standalone-dependencies="chart-xlsx">/**
  * Skipped minification because the original files appears to be already minified.
  * Original file: /npm/chart.js@4.4.4/dist/chart.umd.js
@@ -369,7 +369,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 </style>
 <div class="dashboard-viewport" id="dashboardViewport"><div class="app" id="RAW_FINANCE_DASHBOARD_V2">
   <aside class="sidebar">
-    <div class="brand"><span class="brand-mark">▥</span><span>3-1. 복제 가계부</span></div>
+    <div class="brand"><span class="brand-mark">▥</span><span>지혜의 주머니 가계부</span></div>
     <nav class="menu">
       <button class="nav-item" data-page-target="jihyePlan"><span class="nav-icon">✦</span>지혜 기획</button>
       <button class="nav-item" data-page-target="pocket"><span class="nav-icon">◐</span>주머니 현황</button>
@@ -392,7 +392,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   </aside>
   <main class="shell">
     <header class="top">
-      <div class="topline"><h1>3-1. 복제 가계부</h1><span class="source" id="sourceInfo"></span></div>
+      <div class="topline"><h1>지혜의 주머니 가계부</h1><span class="source" id="sourceInfo"></span></div>
       <div class="filters"><span class="filter-label">기간</span><div class="year-row" id="yearButtons"></div><select id="monthFilter"><option value="all">전체 월</option></select><div class="aggregation-row" id="aggregationButtons"><button class="chip aggregation" type="button" data-aggregation="yearAverage" title="각 연도의 월평균으로 전환합니다. 다시 누르면 월별 보기로 돌아갑니다.">연도 별 평균</button><button class="chip aggregation" type="button" data-aggregation="yearTotal" title="각 연도의 총액으로 전환합니다. 다시 누르면 월별 보기로 돌아갑니다.">연도 별 총액</button></div><span class="filter-label">소유자</span><div class="owner-row" id="ownerButtons"></div></div>
     </header>
     <div class="workspace">
@@ -861,8 +861,8 @@ function pkRenderMain(c,sc){
       <div class="pk-srow"><span>수입</span><b>${pkFmt(c.sumEarn)}</b></div>
       <div class="pk-srow"><span>지출</span><b>${pkFmt(c.sumSpend)}</b></div>
       <div class="pk-srow big"><span>손익</span><b class="${pkCls(c.sumNet)}">${pkFmt(c.sumNet)}</b></div>
-      <div class="pk-check ${ok?'ok':'bad'}" data-pk-check="${ok?'ok':'bad'}">${ok?'✓ 재무 리뷰 총계와 일치':'⚠ 재무 리뷰 총계와 불일치'}<small>재무 리뷰 총계 ${pkFmt(c.grand)} · 차이 ${pkFmt(c.diff)}</small></div>
-      <ul class="pk-notes"><li>총계는 ①~④ 손익의 합이며, ⑤ 이체(선택 기간 ${pkFmt(c.transfer)})는 총계에서 제외합니다.</li><li>부부는 주식 지출, 부부 외·김봄은 사업 외 지출입니다(최종 엑셀 기준).</li><li>시세 상승은 입력된 달·연도에만 표시됩니다.</li></ul>
+      <div class="pk-check ${ok?'ok':'bad'}" data-pk-check="${ok?'ok':'bad'}">${ok?'✓ 재무 리뷰 총계 + 이체 반영분과 일치':'⚠ 재무 리뷰 총계와 불일치'}<small>대조 기준액 ${pkFmt(c.grand)} · 차이 ${pkFmt(c.diff)}</small></div>
+      <ul class="pk-notes"><li>총계는 ①~④ 손익의 합이며, ⑤ 이체(선택 기간 ${pkFmt(c.transfer)})는 총계에서 제외합니다.</li><li>부부는 주식 지출, 부부 외·김봄은 사업 외 지출입니다(최종 엑셀 기준).</li><li>2025년 1월부터 확인받은 이체 분류를 지출에 반영합니다. 2026년 11월 외의 달은 잠정값입니다.</li><li>시세 상승은 입력된 달·연도에만 표시됩니다.</li></ul>
     </div>
   </div>
   ${c.missing.length?`<div class="pk-warn">원본에서 찾지 못한 행: ${c.missing.join(', ')} — 새 엑셀 구조가 달라졌는지 확인이 필요합니다.</div>`:''}`;
@@ -1231,7 +1231,325 @@ document.addEventListener('mousemove',stopTrendChartHover,true);
 #cb .ft button{border:2px solid #172033 !important;background:#405de6 !important;color:#fff !important;border-radius:10px !important;padding:0 14px !important;font-weight:800 !important;cursor:pointer !important;box-shadow:none}
 #cb .hd span{display:none !important}#cb .hd b{flex:1;font-size:15px;font-weight:800 !important;color:#fff}#cb .faq button i{color:#405de6 !important;font-weight:900;margin-right:4px}#cb .hd #cbList{font-size:12px !important}
 </style>
-</body>
+<script id="claude-flow-page">(()=>{
+const M='2026-11';
+const RULES=[
+ ['주식','양도소득세 (전년도 수익 차감)',r=>r[4].startsWith('H-5-1')],
+ ['주식','서정옥 토담대 이자',r=>r[4].startsWith('Y-2-1')&&(r[5]+r[6]).includes('이자')],
+ ['주식','마이너스통장 이자',r=>r[4].startsWith('H-1-8')],
+ ['주식','김영문 싼타페',r=>r[4].startsWith('Y-2-2')&&(r[5]+r[6]).includes('싼타페')],
+ ['주식','정정순 송금',r=>r[4].startsWith('Z-2-1')&&r[7]<0],
+ ['부동산','천안 푸르지오 혜택 보전 (윤여천, 매도 시 상계)',r=>r[4].startsWith('Z-2-2')&&r[7]===-300000],
+ ['주식','한국투자캐피탈',r=>r[5].includes('한국투자캐피탈')&&r[7]<0&&r[7]>-10000000],
+ ['부업','쉐어 공과금(순액)',r=>r[4].startsWith('J-3-0')],
+ ['부업','쉐어하우스 이자(윤지현)',r=>r[4].startsWith('Z-2-3')&&r[1]==='성현'&&r[7]===-900000],
+ ['부업','쉐어하우스 비용(윤지현)',r=>r[4].startsWith('Z-2-3')&&r[1]==='성현'&&r[7]===-300000],
+ ['부동산','이지더원 월세(길음역 매도 시 상계)',r=>r[4].startsWith('H-2-3')]
+];
+const REMAP={"27222": "G", "27226": "G", "27276": "G", "27322": "O", "27349": "K", "27350": "O", "27351": "O", "27473": "G", "27668": "G", "27686": "G", "27690": "G", "27768": "K", "27769": "K", "28225": "G", "28246": "G", "28247": "G", "28249": "G", "28308": "G", "28309": "G", "28310": "G", "28363": "G", "28502": "G", "28514": "G", "28516": "G", "28518": "G", "28521": "G", "28638": "G", "28639": "G", "28687": "G", "28697": "O", "28786": "O", "28787": "O", "28795": "O", "28796": "O", "28797": "O", "28826": "O", "28842": "O", "28849": "K", "28880": "G", "28881": "G", "28887": "O", "28903": "O", "29002": "O", "29024": "K", "29146": "O", "29147": "O", "29170": "C", "29171": "C", "29184": "G", "29227": "C", "29228": "C", "29236": "G", "29237": "G", "29308": "O", "29393": "O", "29416": "G", "29435": "O", "29507": "G", "29508": "G", "29509": "G", "29510": "G", "29550": "G", "29551": "G", "29553": "G", "29577": "G", "29595": "G", "29596": "G", "29597": "G", "29598": "G", "29604": "G", "29605": "G", "29606": "G", "29610": "G", "29618": "G", "29619": "G", "29621": "G", "29622": "G", "29658": "G", "29659": "G", "29679": "G", "29680": "G", "29681": "G", "29685": "G", "29688": "G", "29689": "G", "29712": "G", "29724": "G", "29725": "G", "29728": "G", "29731": "G", "29735": "G", "29758": "G", "29764": "G", "29765": "G", "29787": "G", "29798": "G", "29800": "G", "29801": "G", "29802": "G", "29803": "G", "29812": "G", "29817": "G", "29818": "G", "29821": "G", "29843": "G", "29846": "G", "29862": "G", "29864": "G", "29865": "G", "29866": "G", "29896": "G", "29897": "G", "29913": "R", "29942": "G", "29951": "G", "29957": "G", "29974": "G", "29997": "G", "30001": "S", "30002": "G", "30007": "C", "30024": "G", "30025": "G", "30051": "G", "30052": "G", "30053": "G", "30055": "G", "30068": "G", "30069": "G", "30085": "G", "30087": "G", "30096": "G", "30128": "G", "30133": "G", "30134": "G", "30135": "G", "30136": "G", "30137": "G", "30138": "G", "30140": "G", "30157": "G", "30158": "G", "30172": "G", "30173": "G", "30174": "G", "30182": "G", "30189": "G", "30200": "G", "30201": "G", "30203": "G", "30313": "G", "30329": "R", "30341": "G", "30345": "G", "30347": "G", "30348": "G", "30349": "G", "30350": "G", "30352": "G", "30369": "G", "30505": "G", "30534": "G", "30539": "G", "30540": "G", "30542": "G", "30543": "G", "30544": "G", "30579": "G", "30580": "G", "30581": "G", "30590": "G", "30603": "G", "30604": "G", "30626": "G", "30627": "G", "30628": "G", "30629": "G", "30631": "G", "30639": "G", "30644": "G", "30645": "G", "30646": "G", "30649": "G", "30650": "G", "30653": "G", "30659": "G", "30660": "G", "30663": "G", "30665": "G", "30686": "G", "30697": "G", "30700": "G", "30987": "G", "31040": "G", "31073": "G", "31120": "G", "31122": "G", "31134": "G", "31135": "G", "31226": "G", "31287": "C", "31297": "C", "31300": "G", "31349": "G", "31350": "G", "31410": "G", "31411": "G", "31413": "G", "31453": "G", "31533": "G", "31535": "G", "31536": "G", "31574": "G", "31652": "G", "31662": "G", "31688": "G", "31716": "X", "31768": "C", "31775": "C", "31827": "G", "31828": "G", "31829": "G", "31876": "G", "31936": "G", "31938": "C", "31939": "C", "31950": "C", "31955": "X", "31990": "G", "32007": "G", "32015": "C", "32086": "G", "32112": "S", "32113": "S"};
+const RTO={G:2,C:2,S:2,R:3,K:1,O:1,X:-1};
+const RFROM=r=>({'1-1. 생활비':0,'1-2. 부부':2,'1-3. 부부 외':1,'1-4. 김봄':1,'1-4. 봄내':1,'1-5. 사업':1,'3-1. 쉐어':1,'1-6. 부동산 투자비':3}[r[3]]);
+function RE(lo,hi){
+ const d=[0,0,0,0],t={G:0,C:0,K:0,O:0,X:0,S:0,R:0};
+ for(const k in REMAP){const r=RAW_ROWS[k],m=r[0].slice(0,7); if(m<lo||m>hi)continue;
+  const tag=REMAP[k]; let a=-r[7]; if(+k===31662)a-=200000; t[tag]+=a;
+  const f=RFROM(r),to=RTO[tag]; if(tag==='X'){d[f]-=a;continue}
+  if(f!==to){d[f]-=a;d[to]+=a}}
+ return {d,t};
+}
+const TAXP=(lo,hi)=>{let a=0;RAW_ROWS.forEach((r,i)=>{const m=r[0].slice(0,7);if(m>=lo&&m<=hi&&(r[4].startsWith('H-5-1')||REMAP[i]==='S'))a+=-r[7]});return a};
+const pkBase=pkCalc;
+pkCalc=function(from,to){
+ const c=pkBase(from,to), lo=from>'2025-01'?from:'2025-01', hi=to<M?to:M; let added=0;
+ ['본업','부업','주식','부동산'].forEach((g,i)=>{const p=c.pockets[i];
+  RULES.filter(r=>r[0]===g).forEach(([k,label,fn])=>{
+   const a=-RAW_ROWS.filter(r=>{const m=r[0].slice(0,7);return m>=lo&&m<=hi&&fn(r)}).reduce((t,r)=>t+r[7],0);
+   if(!Math.round(a))return;
+   p.spendLines.push({r:-1,label:label+' (이체→지출)',amount:a,tag:''}); p.spend+=a; p.net-=a; added+=a;
+  });
+ });
+ {const R=RE(lo,hi); R.d.forEach((x,i)=>{if(!Math.round(x))return;const p=c.pockets[i];p.spendLines.push({r:-1,label:'부모님·친족 재분류',amount:x,tag:''});p.spend+=x;p.net-=x;added+=x*0;c.sumSpend+=x;c.sumNet-=x;c.grand-=x});c.remap=R}
+ c.sumSpend+=added; c.sumNet-=added; c.grand-=added; c.transfer+=added; c.added=added;
+ return c;
+};
+const f=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const sum=(m,g)=>RAW_ROWS.filter(r=>r[0].startsWith(m)&&g(r)).reduce((s,r)=>s+r[7],0);
+function calc(){
+ const base=pkBase(M,M), P={};
+ [['labor','본업'],['biz','부업'],['stock','주식'],['re','부동산']].forEach(([id,n],i)=>{const p=base.pockets[i];P[n]={earn:p.earn,spend:p.spend,add:[]}});
+ RULES.forEach(([k,label,g])=>{const a=-sum(M,g);P[k].add.push([label,a]);P[k].spend+=a});
+ {const R=RE(M,M);['본업','부업','주식','부동산'].forEach((n,i)=>{if(Math.round(R.d[i])){P[n].add.push(['부모님·친족 재분류',R.d[i]]);P[n].spend+=R.d[i]}})}
+ Object.values(P).forEach(p=>p.net=p.earn-p.spend);
+ const couple=-base.pockets[2].spendLines.filter(x=>x.label.includes('부부')).reduce((s,x)=>s-x.amount,0);
+ return {P,base,couple:Math.abs(couple)};
+}
+function monthly(){
+ const out=[];
+ for(let y of [2025,2026])for(let k=1;k<=(y===2026?11:12);k++){
+  const m=y+'-'+String(k).padStart(2,'0'), b=pkBase(m,m), v=b.pockets.map(p=>p.net), old=[...v];
+  const idx={'본업':0,'부업':1,'주식':2,'부동산':3};
+  RULES.forEach(([g,l,fn])=>{v[idx[g]]+=sum(m,fn)});
+  {const R=RE(m,m);R.d.forEach((x,i)=>{v[i]-=x})}
+  out.push({m,v,old,diff:b.diff});
+ }
+ return out;
+}
+function table(rows,key){
+ const n=x=>`<td style="padding:3px 9px;text-align:right;border-bottom:1px solid #e3e7f3;color:${x<0?'#d92d55':'#1b2240'}">${Math.round(x/10000).toLocaleString('ko-KR')}</td>`;
+ const line=(t,v,bg)=>`<tr style="background:${bg||''}"><td style="padding:3px 9px;border-bottom:1px solid #e3e7f3">${t}</td>${n(v[0])}${n(v[1])}${n(v[2])}${n(v[0]+v[1]+v[2])}${n(v[3])}${n(v[0]+v[1]+v[2]+v[3])}</tr>`;
+ let h='<tr>'+['월','본업','부업','주식','손익 소계','부동산','전체'].map((t,i)=>`<th style="position:sticky;top:0;background:#eef1fb;padding:5px 9px;text-align:${i?'right':'left'}">${t}</th>`).join('')+'</tr>';
+ for(const y of ['2025','2026']){const R=rows.filter(r=>r.m.startsWith(y));
+  R.forEach(r=>h+=line(r.m+(r.m===M&&key==='v'?' (확정)':''),r[key],r.m===M&&key==='v'?'#fff6d6':''));
+  h+=line('<b>'+y+'년 합계'+(y==='2026'?' (1~11월)':'')+'</b>',[0,1,2,3].map(i=>R.reduce((s,r)=>s+r[key][i],0)),'#eef1fb');}
+ return '<table style="width:100%;border-collapse:collapse">'+h+'</table>';
+}
+function render(){
+ const el=document.querySelector('[data-page="flow"] .page-body'); if(el.dataset.done)return; el.dataset.done=1;
+ const {P,base,couple}=calc(), work=P['본업'].net+P['부업'].net, inv=P['주식'].net+P['부동산'].net;
+ const tr=a=>'<tr>'+a.map((c,i)=>`<td style="padding:5px 10px;border-bottom:1px solid #e3e7f3;text-align:${i?'right':'left'}">${c}</td>`).join('')+'</tr>';
+ const card=(t,v,s)=>`<div style="flex:1;background:#fff;border:1px solid #dfe4f4;border-radius:14px;padding:12px 16px"><div>${t}</div><b style="font-size:24px;color:${v<0?'#d92d55':'#0a7142'}">${f(v)}</b><div style="font-size:12px;color:#667">${s}</div></div>`;
+ const box=(t,h)=>`<div style="background:#fff;border:1px solid #dfe4f4;border-radius:14px;padding:12px 16px"><b>${t}</b><table style="width:100%;border-collapse:collapse;margin-top:6px">${h}</table></div>`;
+ const months=[...Array(10)].map((_,i)=>'2026-'+String(i+1).padStart(2,'0'));
+ el.innerHTML=`<div style="height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px;font-size:14px">
+ <h3 style="margin:0">2026년 11월: 근로·부업에서 ${f(work)}이 남았으나, 투자손익 ${f(inv)}으로 전체는 ${f(work+inv)}입니다.</h3>
+ <div style="background:#fff;border:1px solid #dfe4f4;border-radius:14px;padding:12px 16px"><b>월별 주머니별 손익 (단위: 만원)</b>
+ <label style="margin-left:14px"><input type="radio" name="fb" value="v" checked> 새 기준 (11월 외 잠정)</label> <label><input type="radio" name="fb" value="old"> 기존 기준</label>
+ <div id="flowTable" style="margin-top:6px"></div></div>
+ <div style="display:flex;gap:10px">${card('① 근로·부업 흐름',work,'본업 + 부업')}${card('② 투자손익',inv,'주식 + 부동산')}${card('③ 전체 손익',work+inv,'① + ②')}</div>
+ ${box('4개 구분',tr(['구분','수입','지출','손익'])+Object.entries(P).map(([k,p])=>tr([k,f(p.earn),f(p.spend),f(p.net)])).join('')+tr(['<b>합계</b>','',f(Object.values(P).reduce((s,p)=>s+p.spend,0)),'<b>'+f(work+inv)+'</b>']))}
+ ${box('주식: 운용과 부부 지출 구분',tr(['운용손익(부부 지출 제외)',f(P['주식'].net+couple)])+tr(['부부 지출',f(-couple)])+tr(['주식 손익',f(P['주식'].net)]))}
+ ${box('이번에 손익에 반영한 「⑤ 이체」 항목',tr(['항목','구분','지출'])+Object.entries(P).flatMap(([k,p])=>p.add.map(a=>tr([a[0],k,f(a[1])]))).join(''))}
+ ${(()=>{const t=RE('2026-01','2026-11').t,w=x=>Math.round(x/1e4).toLocaleString('ko-KR')+'만원';return box('부모님·친족 분류 (2026년 1~11월 · 잠정)',tr(['구분','지출(순액)','주머니'])+tr(['부모님 공주',w(t.G),'주식'])+tr(['부모님 춘천',w(t.C),'주식'])+tr(['친족 춘천(동서 등)',w(t.K),'부업(유지)'])+tr(['타인(경조사·지인만남 등)',w(t.O),'부업(유지)'])+tr(['취소 결제 제외',w(t.X),'부업 지출에서 차감'])+tr(['양도소득세 분납 (운영비·부부 세금에서 이동)',w(t.S),'주식'])+tr(['부동산 비용(중개수수료·조명 잔금)',w(t.R),'부동산']))})()}
+ ${(()=>{const W=x=>Math.round(x/1e4).toLocaleString('ko-KR')+'만원',S=(lo,hi)=>pkCalc(lo,hi).pockets[2],e26='2026-11';
+ const c=S('2026-01',e26),tax=TAXP('2026-01',e26);
+ const b1=box('주식 주머니: 실현손익 → 양도세 → 지출 (2026년 1~11월, 낸 시점 기준)',tr(['구분','금액'])+tr(['실현손익',W(c.earn)])+tr(['(-) 양도소득세 (전년도 수익 차감)',W(tax)])+tr(['= 세후 실현손익',W(c.earn-tax)])+tr(['(-) 지출 (양도세 제외)',W(c.spend-tax)])+tr(['= 주식 주머니 잉여',W(c.net)]));
+ let ce=0,ct=0,cs=0,rw='';
+ for(let m=1;m<=11;m++){const k='2026-'+String(m).padStart(2,'0'),p=S(k,k),t=TAXP(k,k);ce+=p.earn;ct+=t;cs+=p.spend-t;rw+=tr([m+'월',W(p.earn),W(ce),W(t),W(p.spend-t),W(cs),W(ce-ct-cs)])}
+ const b2=box('주식 실현손익과 지출 (누적, 2026년)',tr(['월','실현손익','실현손익 누적','양도세(차감)','지출(양도세 제외)','지출 누적','누적 순손익'])+rw);
+ const ATTR=8*5286749;let rb='';
+ [2024,2025,2026].forEach(Y=>{const e=Y===2026?e26:Y+'-12',prev=S((Y-1)+'-01',(Y-1)+'-12').earn,cur=S(Y+'-01',e),paid=TAXP(Y+'-01',e),tx=Y===2026?ATTR:paid,fund=prev-tx,sp=cur.spend-paid;
+  rb+=tr([Y+'년'+(Y===2026?' (1~11월)':''),W(prev),W(tx)+(Y===2026?' (8회 추정)':''),W(fund),W(sp),W(fund-sp),fund>0?Math.round(sp/fund*100)+'%':'재원 없음'])});
+ rb+=tr(['2027년',W(c.earn),'0원 (2026년 귀속분 없음 가정)',W(c.earn),'미정','-','재원 없음']);
+ const b3=box('전년도 재원 점검 (전년도 실현손익 − 귀속 양도세 → 올해 지출)',tr(['지출 연도','재원: 전년 실현손익','(-) 귀속 양도세','세후 재원','지출 (양도세 제외)','잔여 재원','소진율'])+rb);
+ const sm=fn=>RAW_ROWS.filter(r=>r[0]>='2025'&&r[0]<'2026-12'&&fn(r)).reduce((t,r)=>t-r[7],0),sm26=fn=>RAW_ROWS.filter(r=>r[0]>='2026'&&r[0]<'2026-12'&&fn(r)).reduce((t,r)=>t-r[7],0);
+ const rent=r=>r[4].startsWith('H-2-3'),pru=r=>r[4].startsWith('Z-2-2')&&r[7]===-300000;
+ const b4=box('부동산 상계 대기 비용 (매도 시 상계)',tr(['항목','상계 시점','2026년 1~11월','누적 (2025-01~)'])+tr(['이지더원 월세','길음역 매도',W(sm26(rent)),W(sm(rent))])+tr(['천안 푸르지오 혜택 보전 (윤여천, 월 30만원)','천안 푸르지오 매도',W(sm26(pru)),W(sm(pru))])+tr(['천안 푸르지오 혜택 보전: 9월분 미지급','천안 푸르지오 매도 시 정산','30만원','-']));
+ return b1+b2+b3+b4})()}
+ ${box('기준 비교',tr(['기존 주머니 현황 손익',f(base.grand)])+tr(['이체에서 추가한 지출',f(base.grand-work-inv)])+tr(['새 기준 손익',f(work+inv)])+tr(['보류(이체 유지): 717-73-235393, 11/25','706,856원']))}
+ <div style="background:#fff;border:1px solid #dfe4f4;border-radius:14px;padding:12px;flex:0 0 280px"><b>2025~2026년 월별 손익 추이 (새 기준, 11월 외 잠정)</b><div style="height:230px"><canvas id="flowChart"></canvas></div></div>
+ <div style="font-size:12px;color:#667">잠정값은 11월에 확인받은 규칙을 적용한 추정 분류입니다. 정정순 송금은 모든 출금을 주식 비용으로, 한국투자캐피탈은 1,000만원 미만 출금만 이자로 보았습니다. 다른 메뉴의 숫자는 기존 기준 그대로입니다.</div></div>`;
+ const rows=monthly(), put=k=>document.getElementById('flowTable').innerHTML=table(rows,k); put('v');
+ el.querySelectorAll('input[name="fb"]').forEach(i=>i.onchange=()=>put(i.value));
+ window.__flow=rows;
+ new Chart(document.getElementById('flowChart'),{type:'bar',data:{labels:rows.map(r=>r.m.slice(2)),datasets:[['본업',0,'#3f5ee8'],['부업',1,'#ff9c34'],['주식',2,'#ed2f72'],['부동산',3,'#0a7142']].map(([l,i,c])=>({label:l,data:rows.map(r=>r.v[i]),backgroundColor:c}))},options:{maintainAspectRatio:false,animation:false,plugins:{datalabels:false},scales:{y:{ticks:{callback:v=>(v/1e8).toFixed(1)+'억'}}}}});
+}
+const menu=document.querySelector('.sidebar .menu'), ref=menu.querySelector('[data-page-target="pocket"]');
+const btn=ref.cloneNode(true); btn.dataset.pageTarget='flow'; btn.classList.remove('active'); btn.innerHTML='<span class="nav-icon">⚖</span>본업 흐름·투자손익'; ref.after(btn);
+const sec=document.createElement('section'); sec.className='page'; sec.dataset.page='flow';
+sec.innerHTML='<div class="page-head"><h2>본업 흐름·투자손익</h2><span class="page-note">2025년 1월~2026년 11월</span></div><div class="page-body"></div>';
+document.querySelector('.page[data-page="pocket"]').after(sec);
+document.addEventListener('click',e=>{const b=e.target.closest('.nav-item[data-page-target]'); if(!b)return;
+ setTimeout(()=>{const on=b===btn; if(on){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p===sec));document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n===btn));document.getElementById('RAW_FINANCE_DASHBOARD_V2')?.removeAttribute('data-pk-on');render()}else{sec.classList.remove('active');btn.classList.remove('active')}},0)});
+setTimeout(()=>btn.click(),1500);
+})();
+</script><script id="claude-raw-popup">(()=>{
+const code=t=>{const m=String(t).match(/(?:^|[\s\[ㄴ])([A-Z](?:-\d+){1,3})\.(?!\d)/);return m?m[1]:null};
+const byIdx=()=>FINANCIAL_REVIEW_DATA;
+let G=null;
+function groups(){
+ if(G)return G; G=new Map();
+ for(const r of RAW_ROWS){const c=code(r[4]); if(!c)continue; const k=c+'|'+r[3]+'|'+r[4];
+  let g=G.get(k); if(!g){g={code:c,rows:[],m:{}};G.set(k,g)} g.rows.push(r); const p=r[0].slice(0,7); g.m[p]=(g.m[p]||0)+r[7];}
+ return G;
+}
+const cache=new Map();
+function leafRows(row){
+ if(cache.has(row.rowIndex))return cache.get(row.rowIndex);
+ let res=null; const c=code(row.detail);
+ if(c){
+  const cand=[...groups().values()].filter(g=>g.code===c), months=new Set(Object.keys(row.periods));
+  cand.forEach(g=>Object.keys(g.m).forEach(k=>months.add(k)));
+  const n=Math.min(cand.length,12); let best=null;
+  for(let mask=Object.values(row.periods).some(v=>Math.abs(v||0)>=1)?1:0;mask<(1<<n);mask++){
+   const set=cand.filter((_,i)=>mask>>i&1); let bad=0;
+   for(const k of months){if(Math.abs(set.reduce((s,g)=>s+(g.m[k]||0),0)-(row.periods[k]||0))>=1)bad++}
+   if(!best||bad<best.bad)best={bad,set};
+  }
+  if(best)res=best.set.flatMap(g=>g.rows);
+ }
+ cache.set(row.rowIndex,res); return res;
+}
+function rowsOf(ri){
+ const D=byIdx(), i=D.findIndex(r=>r.rowIndex===ri), row=D[i]; if(!row||row.isRatio)return null;
+ const own=leafRows(row); if(own)return own;
+ const set=new Set();
+ for(let j=i+1;j<D.length&&D[j].level>row.level;j++){(leafRows(D[j])||[]).forEach(x=>set.add(x))}
+ return set.size?[...set]:null;
+}
+function period(col){
+ col=String(col); let m=col.match(/(20\d\d)\D+(\d{1,2})$/);
+ if(m){const k=m[1]+'-'+m[2].padStart(2,'0');return {f:d=>d.startsWith(k),t:k}}
+ if(/^20\d\d$/.test(col))return {f:d=>d.startsWith(col),t:col+'년'};
+ return null;
+}
+function lookup(ri,col){
+ const all=rowsOf(ri), p=period(col); if(!all||!p)return null;
+ const rows=all.filter(r=>p.f(r[0]));
+ const row=byIdx().find(r=>r.rowIndex===ri);
+ const want=Object.entries(row.periods).reduce((s,[k,v])=>s+(p.f(k)?v||0:0),0);
+ const sum=rows.reduce((s,r)=>s+r[7],0);
+ return {rows,p,sum,want,match:Math.abs(sum-want)<1};
+}
+window.__raw={lookup};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function close(){document.getElementById('rawPop')?.remove()}
+function open(td){
+ const tr=td.closest('tr[data-review-row]'); if(!tr)return;
+ const ri=Number(tr.dataset.reviewRow), r=lookup(ri,td.dataset.reviewColumn); close();
+ const row=byIdx().find(x=>x.rowIndex===ri), name=String(row?.detail||'').replace(/^ㄴ\s*/,'');
+ const match=r&&r.match;
+ const pop=document.createElement('div'); pop.id='rawPop';
+ pop.style.cssText='position:fixed;inset:0;background:rgba(20,26,60,.45);z-index:2147483000;display:flex;align-items:center;justify-content:center';
+ const th=['일자','사용자','소분류','거래처','메모·결제','통장·카드','금액'];
+ pop.innerHTML=`<div role="dialog" aria-label="원본 거래" style="background:#fff;color:#1b2240;border-radius:14px;width:min(1000px,94vw);max-height:84vh;display:flex;flex-direction:column;padding:16px;font-size:13px">
+ <div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><b style="font-size:16px">${esc(name)} · ${esc(r?r.p.t:'')}</b><button type="button" id="rawClose">닫기</button></div>
+ <div style="margin:8px 0">${!r?'이 칸은 거래를 특정할 수 없어 목록을 제공하지 않습니다.':`${r.rows.length}건 · 거래 합계 <b>${won(r.sum)}</b> ${match?'<span style="color:#0a7142">✓ 표 금액과 일치</span>':`<span style="color:#d92d55">⚠ 표 금액(${won(r.want)})과 일치하지 않습니다. 아래 목록은 참고용입니다.</span>`}`}</div>
+ <div style="overflow:auto">${r&&r.rows.length?`<table style="width:100%;border-collapse:collapse"><tr>${th.map((t,i)=>`<th style="position:sticky;top:0;background:#eef1fb;padding:6px 8px;text-align:${i===6?'right':'left'}">${t}</th>`).join('')}</tr>${[...r.rows].sort((a,b)=>a[0].localeCompare(b[0])).map(x=>'<tr>'+[x[0],x[1],x[4],x[5],x[6],x[2],won(x[7])].map((v,i)=>`<td style="padding:5px 8px;border-bottom:1px solid #e3e7f3;text-align:${i===6?'right':'left'}">${esc(v)}</td>`).join('')+'</tr>').join('')}</table>`:''}</div></div>`;
+ document.body.appendChild(pop);
+ pop.addEventListener('click',e=>{if(e.target===pop||e.target.id==='rawClose')close()});
+}
+document.addEventListener('click',e=>{const td=e.target.closest&&e.target.closest('tr[data-review-row] td[data-review-value]'); if(!td)return; e.stopPropagation(); open(td)},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const st=document.createElement('style'); st.textContent='tr[data-review-row] td[data-review-value]{cursor:pointer}'; document.head.appendChild(st);
+})();
+</script><script id="claude-review">(()=>{
+const CAND={"27191":["A",["1-2. 부부","C-4-0. 건강"],"시트 1월!15행 부부_12 4-0. 건강,운동"],"27264":["A",["1-2. 부부","C-4-0. 건강"],"시트 1월!54행 부부_12 4-0. 건강,운동"],"27270":["A",["1-2. 부부","C-4-0. 건강"],"시트 1월!59행 부부_12 4-0. 건강,운동"],"27296":["A",["1-5. 사업","F-2-1. 운영비"],"시트 1월!42행 사업_15 2-1. 운영비"],"27320":["A",["1-1. 생활비","B-3-0. 공과금"],"시트 1월!52행 생활비_11 3-0. 공과금"],"27377":["A",["1-2. 부부","C-4-0. 건강"],"시트 1월!92행 부부_12 4-0. 건강,운동"],"27403":["A",["1-2. 부부","C-4-0. 건강"],"시트 1월!99행 부부_12 4-0. 건강,운동"],"27419":["A",["1-5. 사업","F-2-1. 운영비"],"시트 1월!187행 사업_15 2-1. 운영비"],"27420":["A",["1-5. 사업","F-2-1. 운영비"],"시트 1월!189행 사업_15 2-1. 운영비"],"27536":["A",["1-2. 부부","C-4-0. 건강"],"시트 1월!141행 부부_12 4-0. 건강,운동"],"27538":["A",["1-2. 부부","C-4-0. 건강"],"시트 1월!143행 부부_12 4-0. 건강,운동"],"27744":["A",["1-2. 부부","C-4-0. 건강"],"시트 2월!80행 부부_12 4-0. 건강,운동"],"27761":["A",["1-2. 부부","C-4-0. 건강"],"시트 2월!48행 부부_12 4-0. 건강,운동"],"27767":["A",["1-1. 생활비","B-1-1. 장보기"],"시트 2월!215행 생활비_11 1-1. 장보기"],"27791":["A",["1-5. 사업","F-2-1. 운영비"],"시트 2월!105행 사업_15 2-1. 운영비"],"27855":["A",["1-5. 사업","F-2-1. 운영비"],"시트 2월!126행 사업_15 2-1. 운영비"],"27889":["A",["1-5. 사업","F-2-1. 운영비"],"시트 2월!133행 사업_15 2-1. 운영비"],"28014":["A",["1-5. 사업","F-2-1. 운영비"],"시트 2월!304행 사업_15 2-1. 운영비"],"28078":["A",["1-5. 사업","F-2-1. 운영비"],"시트 2월!176행 사업_15 2-1. 운영비"],"28140":["A",["1-5. 사업","F-2-1. 운영비"],"시트 2월!334행 사업_15 2-1. 운영비"],"28263":["A",["1-5. 사업","F-2-1. 운영비"],"시트 3월!138행 사업_15 2-1. 운영비"],"28284":["A",["1-5. 사업","F-2-1. 운영비"],"시트 3월!134행 사업_15 2-1. 운영비"],"28287":["A",["1-2. 부부","C-4-0. 건강"],"시트 3월!57행 부부_12 4-0. 건강,운동"],"28336":["A",["1-5. 사업","F-2-1. 운영비"],"시트 3월!146행 사업_15 2-1. 운영비"],"28340":["A",["1-1. 생활비","B-3-0. 공과금"],"시트 3월!150행 생활비_11 3-0. 공과금"],"28406":["A",["1-5. 사업","F-2-1. 운영비"],"시트 3월!202행 사업_15 2-1. 운영비"],"28617":["A",["1-2. 부부","C-4-0. 건강"],"시트 3월!271행 부부_12 4-0. 건강,운동"],"28814":["A",["1-2. 부부","C-4-0. 건강"],"시트 4월!56행 부부_12 4-0. 건강,운동"],"28837":["A",["1-1. 생활비","B-1-1. 장보기"],"시트 4월!81행 생활비_11 1-1. 장보기"],"29089":["A",["1-4. 김봄","E-1-0. 김봄 예산"],"시트 5월!8행 봄내_14 1-0. 봄내 예산"],"29243":["A",["1-4. 김봄","E-1-0. 김봄 예산"],"시트 5월!28행 봄내_14 1-0. 봄내 예산"],"29267":["A",["1-5. 사업","F-2-1. 운영비"],"시트 5월!92행 사업_15 2-1. 운영비"],"29268":["A",["1-5. 사업","F-2-1. 운영비"],"시트 5월!91행 사업_15 2-1. 운영비"],"29367":["A",["1-5. 사업","F-2-1. 운영비"],"시트 5월!166행 사업_15 2-1. 운영비"],"29714":["A",["1-3. 부부 외","D-1-0. 가족만남비"],"시트 6월!113행 부부외_13 1-0. 가족만남비"],"29823":["A",["1-1. 생활비","B-4-1. 구독비"],"시트 6월!229행 생활비_11 4-1. 구독비"],"29955":["A",["1-3. 부부 외","D-1-0. 가족만남비"],"시트 6월!200행 부부외_13 1-0. 가족만남비"],"30227":["A",["1-1. 생활비","B-4-0. 통신비"],"시트 7월!86행 생활비_11 4-0. 통신비"],"30247":["A",["1-4. 김봄","E-1-0. 김봄 예산"],"시트 7월!104행 봄내_14 1-0. 봄내 예산"],"30431":["A",["1-1. 생활비","B-2-1. 지혜 용돈"],"시트 7월!206행 생활비_11 2-1. 지혜 용돈"],"30643":["A",["1-1. 생활비","B-1-0. 외식비"],"시트 8월!87행 생활비_11 1-0. 외식비"],"30724":["A",["1-4. 김봄","E-1-0. 김봄 예산"],"시트 8월!117행 봄내_14 1-0. 봄내 예산"],"30733":["A",["1-4. 김봄","E-1-0. 김봄 예산"],"시트 8월!123행 봄내_14 1-0. 봄내 예산"],"30761":["A",["1-3. 부부 외","D-1-0. 가족만남비"],"시트 8월!134행 부부외_13 1-0. 가족만남비"],"30810":["A",["1-2. 부부","C-4-0. 건강"],"시트 8월!166행 부부_12 4-0. 건강,운동"],"30814":["A",["1-4. 김봄","E-1-0. 김봄 예산"],"시트 8월!163행 봄내_14 1-0. 봄내 예산"],"30816":["A",["1-2. 부부","C-2-0. 쇼핑,의류"],"시트 8월!161행 부부_12 2-0. 쇼핑,의류"],"30817":["A",["1-4. 김봄","E-1-0. 김봄 예산"],"시트 8월!160행 봄내_14 1-0. 봄내 예산"],"30823":["A",["1-3. 부부 외","D-1-0. 가족만남비"],"시트 8월!170행 부부외_13 1-0. 가족만남비"],"30835":["A",["1-4. 김봄","E-1-0. 김봄 예산"],"시트 8월!178행 봄내_14 1-0. 봄내 예산"],"30837":["A",["1-4. 김봄","E-1-0. 김봄 예산"],"시트 8월!176행 봄내_14 1-0. 봄내 예산"],"30884":["A",["1-4. 김봄","E-1-0. 김봄 예산"],"시트 8월!213행 봄내_14 1-0. 봄내 예산"],"30906":["A",["1-3. 부부 외","D-1-0. 가족만남비"],"시트 8월!215행 부부외_13 1-0. 가족만남비"],"30922":["A",["1-4. 김봄","E-1-0. 김봄 예산"],"시트 8월!221행 봄내_14 1-0. 봄내 예산"],"30929":["A",["1-4. 김봄","E-1-0. 김봄 예산"],"시트 8월!230행 봄내_14 1-0. 봄내 예산"],"30937":["A",["1-5. 사업","F-2-1. 운영비"],"시트 8월!225행 사업_15 2-1. 운영비"],"30956":["A",["1-4. 김봄","E-1-0. 김봄 예산"],"시트 8월!237행 봄내_14 1-0. 봄내 예산"],"30957":["A",["1-4. 김봄","E-1-0. 김봄 예산"],"시트 8월!236행 봄내_14 1-0. 봄내 예산"],"30963":["A",["1-3. 부부 외","D-1-0. 가족만남비"],"시트 8월!243행 부부외_13 1-0. 가족만남비"],"31035":["A",["1-1. 생활비","B-2-1. 지혜 용돈"],"시트 9월!26행 생활비_11 2-1. 지혜 용돈"],"31283":["A",["1-2. 부부","C-1-0. 여행경비"],"시트 9월!126행 부부_12 1-0. 여행경비"],"31482":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31483":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31484":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31485":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31486":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31487":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31488":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31489":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31490":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31491":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31492":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31493":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31494":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31495":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31496":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31497":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31498":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31499":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31500":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31501":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31502":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31514":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31515":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31516":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31517":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31524":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"31525":["A",["1-5. 사업","F-2-1. 운영비"],"시트 10월!68행 사업_15 2-1. 운영비"],"32072":["A",["1-2. 부부","C-4-1. 의료비"],"시트 11월!162행 부부_12 4-1. 의료비"],"27180":["C",null,"구글시트에서 대응 기록 없음"],"27181":["C",null,"구글시트에서 대응 기록 없음"],"27182":["C",null,"구글시트에서 대응 기록 없음"],"27183":["C",null,"구글시트에서 대응 기록 없음"],"27204":["C",null,"구글시트에서 대응 기록 없음"],"27205":["C",null,"구글시트에서 대응 기록 없음"],"27215":["C",null,"구글시트에서 대응 기록 없음"],"27225":["C",null,"구글시트에서 대응 기록 없음"],"27240":["C",null,"구글시트에서 대응 기록 없음"],"27242":["C",null,"구글시트에서 대응 기록 없음"],"27243":["C",null,"구글시트에서 대응 기록 없음"],"27249":["C",null,"구글시트에서 대응 기록 없음"],"27250":["C",null,"구글시트에서 대응 기록 없음"],"27251":["C",null,"구글시트에서 대응 기록 없음"],"27252":["C",null,"구글시트에서 대응 기록 없음"],"27256":["C",null,"구글시트에서 대응 기록 없음"],"27258":["C",null,"구글시트에서 대응 기록 없음"],"27261":["C",null,"구글시트에서 대응 기록 없음"],"27263":["C",null,"구글시트에서 대응 기록 없음"],"27284":["C",null,"구글시트에서 대응 기록 없음"],"27285":["C",null,"구글시트에서 대응 기록 없음"],"27287":["C",null,"구글시트에서 대응 기록 없음"],"27289":["C",null,"구글시트에서 대응 기록 없음"],"27297":["C",null,"구글시트에서 대응 기록 없음"],"27300":["C",null,"구글시트에서 대응 기록 없음"],"27304":["C",null,"구글시트에서 대응 기록 없음"],"27307":["C",null,"구글시트에서 대응 기록 없음"],"27341":["C",null,"구글시트에서 대응 기록 없음"],"27345":["C",null,"구글시트에서 대응 기록 없음"],"27363":["C",null,"구글시트에서 대응 기록 없음"],"27387":["C",null,"구글시트에서 대응 기록 없음"],"27389":["C",null,"구글시트에서 대응 기록 없음"],"27390":["C",null,"구글시트에서 대응 기록 없음"],"27393":["C",null,"구글시트에서 대응 기록 없음"],"27396":["C",null,"구글시트에서 대응 기록 없음"],"27425":["C",null,"구글시트에서 대응 기록 없음"],"27446":["C",null,"구글시트에서 대응 기록 없음"],"27487":["C",null,"구글시트에서 대응 기록 없음"],"27489":["C",null,"구글시트에서 대응 기록 없음"],"27594":["B",null,"유은순 지급: 봄이/쉐어 여부 확인"],"27602":["C",null,"구글시트에서 대응 기록 없음"],"27604":["C",null,"구글시트에서 대응 기록 없음"],"27608":["C",null,"구글시트에서 대응 기록 없음"],"27609":["C",null,"구글시트에서 대응 기록 없음"],"27618":["C",null,"구글시트에서 대응 기록 없음"],"27619":["C",null,"구글시트에서 대응 기록 없음"],"27620":["C",null,"구글시트에서 대응 기록 없음"],"27621":["C",null,"구글시트에서 대응 기록 없음"],"27636":["C",null,"구글시트에서 대응 기록 없음"],"27638":["C",null,"구글시트에서 대응 기록 없음"],"27660":["C",null,"구글시트에서 대응 기록 없음"],"27669":["C",null,"구글시트에서 대응 기록 없음"],"27674":["C",null,"구글시트에서 대응 기록 없음"],"27685":["C",null,"구글시트에서 대응 기록 없음"],"27709":["C",null,"구글시트에서 대응 기록 없음"],"27734":["C",null,"구글시트에서 대응 기록 없음"],"27746":["C",null,"구글시트에서 대응 기록 없음"],"27751":["C",null,"구글시트에서 대응 기록 없음"],"27755":["C",null,"구글시트에서 대응 기록 없음"],"27756":["C",null,"구글시트에서 대응 기록 없음"],"27881":["C",null,"구글시트에서 대응 기록 없음"],"27882":["C",null,"구글시트에서 대응 기록 없음"],"27884":["C",null,"구글시트에서 대응 기록 없음"],"27984":["C",null,"구글시트에서 대응 기록 없음"],"27990":["C",null,"구글시트에서 대응 기록 없음"],"28005":["C",null,"구글시트에서 대응 기록 없음"],"28009":["C",null,"구글시트에서 대응 기록 없음"],"28023":["C",null,"구글시트에서 대응 기록 없음"],"28106":["C",null,"구글시트에서 대응 기록 없음"],"28109":["C",null,"구글시트에서 대응 기록 없음"],"28223":["C",null,"구글시트에서 대응 기록 없음"],"28282":["C",null,"구글시트에서 대응 기록 없음"],"28292":["C",null,"구글시트에서 대응 기록 없음"],"28301":["C",null,"구글시트에서 대응 기록 없음"],"28325":["C",null,"구글시트에서 대응 기록 없음"],"28348":["C",null,"구글시트에서 대응 기록 없음"],"28353":["C",null,"구글시트에서 대응 기록 없음"],"28374":["C",null,"구글시트에서 대응 기록 없음"],"28527":["C",null,"구글시트에서 대응 기록 없음"],"28528":["C",null,"구글시트에서 대응 기록 없음"],"28573":["C",null,"구글시트에서 대응 기록 없음"],"28618":["C",null,"구글시트에서 대응 기록 없음"],"28650":["C",null,"구글시트에서 대응 기록 없음"],"28659":["C",null,"구글시트에서 대응 기록 없음"],"28679":["C",null,"구글시트에서 대응 기록 없음"],"28680":["C",null,"구글시트에서 대응 기록 없음"],"28681":["C",null,"구글시트에서 대응 기록 없음"],"28732":["C",null,"구글시트에서 대응 기록 없음"],"28734":["C",null,"구글시트에서 대응 기록 없음"],"28738":["C",null,"구글시트에서 대응 기록 없음"],"28743":["C",null,"구글시트에서 대응 기록 없음"],"28765":["C",null,"구글시트에서 대응 기록 없음"],"28767":["C",null,"구글시트에서 대응 기록 없음"],"28774":["C",null,"구글시트에서 대응 기록 없음"],"28791":["C",null,"구글시트에서 대응 기록 없음"],"28811":["C",null,"구글시트에서 대응 기록 없음"],"28832":["C",null,"구글시트에서 대응 기록 없음"],"28863":["C",null,"구글시트에서 대응 기록 없음"],"28865":["C",null,"구글시트에서 대응 기록 없음"],"28868":["C",null,"구글시트에서 대응 기록 없음"],"28877":["C",null,"구글시트에서 대응 기록 없음"],"28878":["C",null,"구글시트에서 대응 기록 없음"],"28895":["C",null,"구글시트에서 대응 기록 없음"],"28919":["C",null,"구글시트에서 대응 기록 없음"],"28922":["C",null,"구글시트에서 대응 기록 없음"],"28923":["C",null,"구글시트에서 대응 기록 없음"],"28934":["C",null,"구글시트에서 대응 기록 없음"],"28946":["C",null,"구글시트에서 대응 기록 없음"],"28948":["C",null,"구글시트에서 대응 기록 없음"],"28954":["C",null,"구글시트에서 대응 기록 없음"],"28956":["C",null,"구글시트에서 대응 기록 없음"],"28981":["C",null,"구글시트에서 대응 기록 없음"],"28992":["C",null,"구글시트에서 대응 기록 없음"],"29017":["C",null,"구글시트에서 대응 기록 없음"],"29019":["C",null,"구글시트에서 대응 기록 없음"],"29020":["C",null,"구글시트에서 대응 기록 없음"],"29077":["C",null,"구글시트에서 대응 기록 없음"],"29078":["C",null,"구글시트에서 대응 기록 없음"],"29079":["C",null,"구글시트에서 대응 기록 없음"],"29080":["C",null,"구글시트에서 대응 기록 없음"],"29086":["C",null,"구글시트에서 대응 기록 없음"],"29099":["C",null,"구글시트에서 대응 기록 없음"],"29100":["C",null,"구글시트에서 대응 기록 없음"],"29101":["C",null,"구글시트에서 대응 기록 없음"],"29102":["C",null,"구글시트에서 대응 기록 없음"],"29103":["C",null,"구글시트에서 대응 기록 없음"],"29117":["C",null,"구글시트에서 대응 기록 없음"],"29120":["C",null,"구글시트에서 대응 기록 없음"],"29121":["C",null,"구글시트에서 대응 기록 없음"],"29122":["C",null,"구글시트에서 대응 기록 없음"],"29123":["C",null,"구글시트에서 대응 기록 없음"],"29124":["C",null,"구글시트에서 대응 기록 없음"],"29125":["C",null,"구글시트에서 대응 기록 없음"],"29142":["C",null,"구글시트에서 대응 기록 없음"],"29154":["C",null,"구글시트에서 대응 기록 없음"],"29183":["C",null,"구글시트에서 대응 기록 없음"],"29185":["C",null,"구글시트에서 대응 기록 없음"],"29231":["C",null,"구글시트에서 대응 기록 없음"],"29251":["C",null,"구글시트에서 대응 기록 없음"],"29342":["C",null,"구글시트에서 대응 기록 없음"],"29381":["C",null,"구글시트에서 대응 기록 없음"],"29385":["C",null,"구글시트에서 대응 기록 없음"],"29419":["C",null,"구글시트에서 대응 기록 없음"],"29428":["C",null,"구글시트에서 대응 기록 없음"],"29429":["C",null,"구글시트에서 대응 기록 없음"],"29430":["C",null,"구글시트에서 대응 기록 없음"],"29469":["C",null,"구글시트에서 대응 기록 없음"],"29477":["C",null,"구글시트에서 대응 기록 없음"],"29485":["C",null,"구글시트에서 대응 기록 없음"],"29491":["C",null,"구글시트에서 대응 기록 없음"],"29493":["C",null,"구글시트에서 대응 기록 없음"],"29505":["C",null,"구글시트에서 대응 기록 없음"],"29506":["C",null,"구글시트에서 대응 기록 없음"],"29516":["C",null,"구글시트에서 대응 기록 없음"],"29543":["C",null,"구글시트에서 대응 기록 없음"],"29559":["C",null,"구글시트에서 대응 기록 없음"],"29560":["C",null,"구글시트에서 대응 기록 없음"],"29561":["C",null,"구글시트에서 대응 기록 없음"],"29562":["C",null,"구글시트에서 대응 기록 없음"],"29612":["C",null,"구글시트에서 대응 기록 없음"],"29613":["C",null,"구글시트에서 대응 기록 없음"],"29614":["C",null,"구글시트에서 대응 기록 없음"],"29620":["C",null,"구글시트에서 대응 기록 없음"],"29647":["C",null,"구글시트에서 대응 기록 없음"],"29655":["C",null,"구글시트에서 대응 기록 없음"],"29656":["C",null,"구글시트에서 대응 기록 없음"],"29657":["C",null,"구글시트에서 대응 기록 없음"],"29663":["C",null,"구글시트에서 대응 기록 없음"],"29664":["C",null,"구글시트에서 대응 기록 없음"],"29666":["C",null,"구글시트에서 대응 기록 없음"],"29667":["C",null,"구글시트에서 대응 기록 없음"],"29668":["C",null,"구글시트에서 대응 기록 없음"],"29677":["C",null,"구글시트에서 대응 기록 없음"],"29678":["C",null,"구글시트에서 대응 기록 없음"],"29683":["C",null,"구글시트에서 대응 기록 없음"],"29686":["C",null,"구글시트에서 대응 기록 없음"],"29690":["C",null,"구글시트에서 대응 기록 없음"],"29691":["C",null,"구글시트에서 대응 기록 없음"],"29702":["C",null,"구글시트에서 대응 기록 없음"],"29704":["C",null,"구글시트에서 대응 기록 없음"],"29706":["C",null,"구글시트에서 대응 기록 없음"],"29707":["C",null,"구글시트에서 대응 기록 없음"],"29708":["C",null,"구글시트에서 대응 기록 없음"],"29717":["C",null,"구글시트에서 대응 기록 없음"],"29718":["C",null,"구글시트에서 대응 기록 없음"],"29721":["C",null,"구글시트에서 대응 기록 없음"],"29722":["C",null,"구글시트에서 대응 기록 없음"],"29723":["C",null,"구글시트에서 대응 기록 없음"],"29730":["C",null,"구글시트에서 대응 기록 없음"],"29736":["C",null,"구글시트에서 대응 기록 없음"],"29741":["C",null,"구글시트에서 대응 기록 없음"],"29742":["C",null,"구글시트에서 대응 기록 없음"],"29743":["C",null,"구글시트에서 대응 기록 없음"],"29745":["C",null,"구글시트에서 대응 기록 없음"],"29753":["C",null,"구글시트에서 대응 기록 없음"],"29756":["C",null,"구글시트에서 대응 기록 없음"],"29757":["C",null,"구글시트에서 대응 기록 없음"],"29761":["C",null,"구글시트에서 대응 기록 없음"],"29773":["C",null,"구글시트에서 대응 기록 없음"],"29781":["C",null,"구글시트에서 대응 기록 없음"],"29782":["C",null,"구글시트에서 대응 기록 없음"],"29791":["C",null,"구글시트에서 대응 기록 없음"],"29793":["C",null,"구글시트에서 대응 기록 없음"],"29810":["C",null,"구글시트에서 대응 기록 없음"],"29813":["C",null,"구글시트에서 대응 기록 없음"],"29815":["C",null,"구글시트에서 대응 기록 없음"],"29816":["C",null,"구글시트에서 대응 기록 없음"],"29829":["C",null,"구글시트에서 대응 기록 없음"],"29830":["C",null,"구글시트에서 대응 기록 없음"],"29841":["C",null,"구글시트에서 대응 기록 없음"],"29842":["C",null,"구글시트에서 대응 기록 없음"],"29845":["C",null,"구글시트에서 대응 기록 없음"],"29850":["C",null,"구글시트에서 대응 기록 없음"],"29856":["C",null,"구글시트에서 대응 기록 없음"],"29857":["C",null,"구글시트에서 대응 기록 없음"],"29858":["C",null,"구글시트에서 대응 기록 없음"],"29859":["C",null,"구글시트에서 대응 기록 없음"],"29870":["C",null,"구글시트에서 대응 기록 없음"],"29871":["C",null,"구글시트에서 대응 기록 없음"],"29880":["C",null,"구글시트에서 대응 기록 없음"],"29893":["C",null,"구글시트에서 대응 기록 없음"],"29902":["C",null,"구글시트에서 대응 기록 없음"],"29909":["C",null,"구글시트에서 대응 기록 없음"],"29911":["C",null,"구글시트에서 대응 기록 없음"],"29937":["C",null,"구글시트에서 대응 기록 없음"],"29938":["C",null,"구글시트에서 대응 기록 없음"],"29939":["C",null,"구글시트에서 대응 기록 없음"],"29940":["C",null,"구글시트에서 대응 기록 없음"],"29956":["C",null,"구글시트에서 대응 기록 없음"],"29958":["C",null,"구글시트에서 대응 기록 없음"],"29967":["C",null,"구글시트에서 대응 기록 없음"],"29972":["C",null,"구글시트에서 대응 기록 없음"],"29976":["C",null,"구글시트에서 대응 기록 없음"],"29986":["C",null,"구글시트에서 대응 기록 없음"],"29987":["C",null,"구글시트에서 대응 기록 없음"],"29990":["C",null,"구글시트에서 대응 기록 없음"],"29992":["C",null,"구글시트에서 대응 기록 없음"],"30010":["C",null,"구글시트에서 대응 기록 없음"],"30011":["C",null,"구글시트에서 대응 기록 없음"],"30048":["C",null,"구글시트에서 대응 기록 없음"],"30049":["C",null,"구글시트에서 대응 기록 없음"],"30050":["C",null,"구글시트에서 대응 기록 없음"],"30056":["C",null,"구글시트에서 대응 기록 없음"],"30059":["C",null,"구글시트에서 대응 기록 없음"],"30060":["C",null,"구글시트에서 대응 기록 없음"],"30061":["C",null,"구글시트에서 대응 기록 없음"],"30062":["C",null,"구글시트에서 대응 기록 없음"],"30066":["C",null,"구글시트에서 대응 기록 없음"],"30067":["C",null,"구글시트에서 대응 기록 없음"],"30076":["C",null,"구글시트에서 대응 기록 없음"],"30081":["C",null,"구글시트에서 대응 기록 없음"],"30082":["C",null,"구글시트에서 대응 기록 없음"],"30092":["C",null,"구글시트에서 대응 기록 없음"],"30093":["C",null,"구글시트에서 대응 기록 없음"],"30112":["C",null,"구글시트에서 대응 기록 없음"],"30117":["C",null,"구글시트에서 대응 기록 없음"],"30118":["C",null,"구글시트에서 대응 기록 없음"],"30119":["C",null,"구글시트에서 대응 기록 없음"],"30124":["C",null,"구글시트에서 대응 기록 없음"],"30129":["C",null,"구글시트에서 대응 기록 없음"],"30130":["C",null,"구글시트에서 대응 기록 없음"],"30131":["C",null,"구글시트에서 대응 기록 없음"],"30144":["C",null,"구글시트에서 대응 기록 없음"],"30145":["C",null,"구글시트에서 대응 기록 없음"],"30146":["C",null,"구글시트에서 대응 기록 없음"],"30153":["C",null,"구글시트에서 대응 기록 없음"],"30155":["C",null,"구글시트에서 대응 기록 없음"],"30156":["C",null,"구글시트에서 대응 기록 없음"],"30161":["C",null,"구글시트에서 대응 기록 없음"],"30164":["C",null,"구글시트에서 대응 기록 없음"],"30165":["C",null,"구글시트에서 대응 기록 없음"],"30168":["C",null,"구글시트에서 대응 기록 없음"],"30169":["C",null,"구글시트에서 대응 기록 없음"],"30171":["C",null,"구글시트에서 대응 기록 없음"],"30185":["C",null,"구글시트에서 대응 기록 없음"],"30186":["C",null,"구글시트에서 대응 기록 없음"],"30187":["C",null,"구글시트에서 대응 기록 없음"],"30188":["C",null,"구글시트에서 대응 기록 없음"],"30192":["C",null,"구글시트에서 대응 기록 없음"],"30199":["C",null,"구글시트에서 대응 기록 없음"],"30221":["C",null,"구글시트에서 대응 기록 없음"],"30233":["C",null,"구글시트에서 대응 기록 없음"],"30270":["C",null,"구글시트에서 대응 기록 없음"],"30305":["C",null,"구글시트에서 대응 기록 없음"],"30308":["C",null,"구글시트에서 대응 기록 없음"],"30317":["C",null,"구글시트에서 대응 기록 없음"],"30320":["C",null,"구글시트에서 대응 기록 없음"],"30321":["C",null,"구글시트에서 대응 기록 없음"],"30339":["C",null,"구글시트에서 대응 기록 없음"],"30354":["C",null,"구글시트에서 대응 기록 없음"],"30363":["C",null,"구글시트에서 대응 기록 없음"],"30367":["C",null,"구글시트에서 대응 기록 없음"],"30368":["C",null,"구글시트에서 대응 기록 없음"],"30374":["C",null,"구글시트에서 대응 기록 없음"],"30383":["C",null,"구글시트에서 대응 기록 없음"],"30410":["C",null,"구글시트에서 대응 기록 없음"],"30436":["C",null,"구글시트에서 대응 기록 없음"],"30444":["C",null,"구글시트에서 대응 기록 없음"],"30456":["C",null,"구글시트에서 대응 기록 없음"],"30459":["C",null,"구글시트에서 대응 기록 없음"],"30466":["C",null,"구글시트에서 대응 기록 없음"],"30497":["C",null,"구글시트에서 대응 기록 없음"],"30498":["C",null,"구글시트에서 대응 기록 없음"],"30499":["C",null,"구글시트에서 대응 기록 없음"],"30500":["C",null,"구글시트에서 대응 기록 없음"],"30508":["C",null,"구글시트에서 대응 기록 없음"],"30517":["C",null,"구글시트에서 대응 기록 없음"],"30529":["C",null,"구글시트에서 대응 기록 없음"],"30530":["C",null,"구글시트에서 대응 기록 없음"],"30531":["C",null,"구글시트에서 대응 기록 없음"],"30532":["C",null,"구글시트에서 대응 기록 없음"],"30558":["C",null,"구글시트에서 대응 기록 없음"],"30559":["C",null,"구글시트에서 대응 기록 없음"],"30570":["C",null,"구글시트에서 대응 기록 없음"],"30577":["C",null,"구글시트에서 대응 기록 없음"],"30585":["C",null,"구글시트에서 대응 기록 없음"],"30599":["C",null,"구글시트에서 대응 기록 없음"],"30601":["C",null,"구글시트에서 대응 기록 없음"],"30602":["C",null,"구글시트에서 대응 기록 없음"],"30622":["C",null,"구글시트에서 대응 기록 없음"],"30638":["C",null,"구글시트에서 대응 기록 없음"],"30695":["C",null,"구글시트에서 대응 기록 없음"],"30712":["C",null,"구글시트에서 대응 기록 없음"],"30715":["C",null,"구글시트에서 대응 기록 없음"],"30716":["C",null,"구글시트에서 대응 기록 없음"],"30719":["C",null,"구글시트에서 대응 기록 없음"],"30730":["C",null,"구글시트에서 대응 기록 없음"],"30731":["C",null,"구글시트에서 대응 기록 없음"],"30736":["C",null,"구글시트에서 대응 기록 없음"],"30737":["C",null,"구글시트에서 대응 기록 없음"],"30744":["C",null,"구글시트에서 대응 기록 없음"],"30765":["C",null,"구글시트에서 대응 기록 없음"],"30773":["C",null,"구글시트에서 대응 기록 없음"],"30792":["C",null,"구글시트에서 대응 기록 없음"],"30839":["C",null,"구글시트에서 대응 기록 없음"],"30851":["C",null,"구글시트에서 대응 기록 없음"],"30919":["C",null,"구글시트에서 대응 기록 없음"],"30920":["C",null,"구글시트에서 대응 기록 없음"],"30936":["C",null,"구글시트에서 대응 기록 없음"],"30958":["C",null,"구글시트에서 대응 기록 없음"],"30966":["C",null,"구글시트에서 대응 기록 없음"],"30967":["C",null,"구글시트에서 대응 기록 없음"],"30968":["C",null,"구글시트에서 대응 기록 없음"],"30969":["C",null,"구글시트에서 대응 기록 없음"],"31000":["C",null,"구글시트에서 대응 기록 없음"],"31007":["C",null,"구글시트에서 대응 기록 없음"],"31008":["C",null,"구글시트에서 대응 기록 없음"],"31011":["C",null,"구글시트에서 대응 기록 없음"],"31022":["C",null,"구글시트에서 대응 기록 없음"],"31023":["C",null,"구글시트에서 대응 기록 없음"],"31041":["C",null,"구글시트에서 대응 기록 없음"],"31054":["C",null,"구글시트에서 대응 기록 없음"],"31055":["C",null,"구글시트에서 대응 기록 없음"],"31067":["C",null,"구글시트에서 대응 기록 없음"],"31068":["C",null,"구글시트에서 대응 기록 없음"],"31069":["C",null,"구글시트에서 대응 기록 없음"],"31086":["C",null,"구글시트에서 대응 기록 없음"],"31090":["C",null,"구글시트에서 대응 기록 없음"],"31108":["C",null,"구글시트에서 대응 기록 없음"],"31117":["C",null,"구글시트에서 대응 기록 없음"],"31121":["C",null,"구글시트에서 대응 기록 없음"],"31127":["C",null,"구글시트에서 대응 기록 없음"],"31129":["C",null,"구글시트에서 대응 기록 없음"],"31130":["C",null,"구글시트에서 대응 기록 없음"],"31140":["C",null,"구글시트에서 대응 기록 없음"],"31153":["C",null,"구글시트에서 대응 기록 없음"],"31168":["C",null,"구글시트에서 대응 기록 없음"],"31172":["C",null,"구글시트에서 대응 기록 없음"],"31173":["C",null,"구글시트에서 대응 기록 없음"],"31174":["C",null,"구글시트에서 대응 기록 없음"],"31177":["C",null,"구글시트에서 대응 기록 없음"],"31180":["C",null,"구글시트에서 대응 기록 없음"],"31185":["C",null,"구글시트에서 대응 기록 없음"],"31187":["C",null,"구글시트에서 대응 기록 없음"],"31193":["C",null,"구글시트에서 대응 기록 없음"],"31196":["C",null,"구글시트에서 대응 기록 없음"],"31213":["B",null,"유은순 지급: 봄이/쉐어 여부 확인"],"31214":["C",null,"구글시트에서 대응 기록 없음"],"31219":["C",null,"구글시트에서 대응 기록 없음"],"31220":["C",null,"구글시트에서 대응 기록 없음"],"31221":["C",null,"구글시트에서 대응 기록 없음"],"31229":["C",null,"구글시트에서 대응 기록 없음"],"31250":["C",null,"구글시트에서 대응 기록 없음"],"31261":["C",null,"구글시트에서 대응 기록 없음"],"31262":["C",null,"구글시트에서 대응 기록 없음"],"31264":["C",null,"구글시트에서 대응 기록 없음"],"31265":["C",null,"구글시트에서 대응 기록 없음"],"31267":["C",null,"구글시트에서 대응 기록 없음"],"31269":["C",null,"구글시트에서 대응 기록 없음"],"31329":["C",null,"구글시트에서 대응 기록 없음"],"31385":["C",null,"구글시트에서 대응 기록 없음"],"31387":["C",null,"구글시트에서 대응 기록 없음"],"31402":["C",null,"구글시트에서 대응 기록 없음"],"31419":["C",null,"구글시트에서 대응 기록 없음"],"31435":["C",null,"구글시트에서 대응 기록 없음"],"31448":["C",null,"구글시트에서 대응 기록 없음"],"31457":["C",null,"구글시트에서 대응 기록 없음"],"31458":["C",null,"구글시트에서 대응 기록 없음"],"31518":["C",null,"구글시트에서 대응 기록 없음"],"31526":["C",null,"구글시트에서 대응 기록 없음"],"31567":["C",null,"구글시트에서 대응 기록 없음"],"31581":["C",null,"구글시트에서 대응 기록 없음"],"31582":["C",null,"구글시트에서 대응 기록 없음"],"31584":["C",null,"구글시트에서 대응 기록 없음"],"31585":["C",null,"구글시트에서 대응 기록 없음"],"31616":["C",null,"구글시트에서 대응 기록 없음"],"31617":["C",null,"구글시트에서 대응 기록 없음"],"31628":["C",null,"구글시트에서 대응 기록 없음"],"31631":["C",null,"구글시트에서 대응 기록 없음"],"31632":["C",null,"구글시트에서 대응 기록 없음"],"31633":["C",null,"구글시트에서 대응 기록 없음"],"31644":["C",null,"구글시트에서 대응 기록 없음"],"31654":["C",null,"구글시트에서 대응 기록 없음"],"31658":["C",null,"구글시트에서 대응 기록 없음"],"31659":["C",null,"구글시트에서 대응 기록 없음"],"31665":["C",null,"구글시트에서 대응 기록 없음"],"31666":["C",null,"구글시트에서 대응 기록 없음"],"31699":["C",null,"구글시트에서 대응 기록 없음"],"31719":["C",null,"구글시트에서 대응 기록 없음"],"31753":["C",null,"구글시트에서 대응 기록 없음"],"31754":["C",null,"구글시트에서 대응 기록 없음"],"31755":["C",null,"구글시트에서 대응 기록 없음"],"31756":["C",null,"구글시트에서 대응 기록 없음"],"31757":["C",null,"구글시트에서 대응 기록 없음"],"31758":["C",null,"구글시트에서 대응 기록 없음"],"31816":["C",null,"구글시트에서 대응 기록 없음"],"31825":["C",null,"구글시트에서 대응 기록 없음"],"31937":["C",null,"구글시트에서 대응 기록 없음"],"31965":["C",null,"구글시트에서 대응 기록 없음"],"31970":["C",null,"구글시트에서 대응 기록 없음"],"31971":["C",null,"구글시트에서 대응 기록 없음"],"31972":["C",null,"구글시트에서 대응 기록 없음"],"31973":["C",null,"구글시트에서 대응 기록 없음"],"31979":["C",null,"구글시트에서 대응 기록 없음"],"31983":["C",null,"구글시트에서 대응 기록 없음"],"31984":["C",null,"구글시트에서 대응 기록 없음"],"31985":["C",null,"구글시트에서 대응 기록 없음"],"31986":["C",null,"구글시트에서 대응 기록 없음"],"31997":["C",null,"구글시트에서 대응 기록 없음"],"31998":["C",null,"구글시트에서 대응 기록 없음"],"32000":["C",null,"구글시트에서 대응 기록 없음"],"32001":["C",null,"구글시트에서 대응 기록 없음"],"32002":["C",null,"구글시트에서 대응 기록 없음"],"32003":["C",null,"구글시트에서 대응 기록 없음"],"32012":["C",null,"구글시트에서 대응 기록 없음"],"32019":["C",null,"구글시트에서 대응 기록 없음"],"32040":["C",null,"구글시트에서 대응 기록 없음"],"32041":["C",null,"구글시트에서 대응 기록 없음"],"32062":["C",null,"구글시트에서 대응 기록 없음"],"32075":["C",null,"구글시트에서 대응 기록 없음"],"32079":["C",null,"구글시트에서 대응 기록 없음"],"32083":["C",null,"구글시트에서 대응 기록 없음"],"32087":["C",null,"구글시트에서 대응 기록 없음"],"32099":["C",null,"구글시트에서 대응 기록 없음"],"32111":["C",null,"구글시트에서 대응 기록 없음"],"32115":["C",null,"구글시트에서 대응 기록 없음"],"32130":["C",null,"구글시트에서 대응 기록 없음"]};
+const PK={'1-1. 생활비':'본업','1-2. 부부':'주식','1-3. 부부 외':'부업','1-4. 김봄':'부업','1-4. 봄내':'부업','1-5. 사업':'부업','3-1. 쉐어':'부업','1-6. 부동산 투자비':'부동산'};
+const POCKETS=['본업','부업','주식','부동산'], TYPE={A:'시트와 주머니 다름',B:'유은순 확인',C:'시트 미기입(본업)'};
+const KEY='jihye-review-v1';
+let st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+if(!st.__seed){for(const k in CAND){const c=CAND[k];if(c[0]==='A'&&c[1]&&!st[k])st[k]={to:c[1].join(' > '),ok:false}}st.__seed=1;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+if(!st.__seed2){for(const [i,m,sb] of [[27191, "1-2. 부부", "C-4-0. 건강"], [27264, "1-2. 부부", "C-4-0. 건강"], [27270, "1-2. 부부", "C-4-0. 건강"], [27296, "1-5. 사업", "F-2-1. 운영비"], [27320, "1-1. 생활비", "B-3-0. 공과금"], [27377, "1-2. 부부", "C-4-0. 건강"], [27403, "1-2. 부부", "C-4-0. 건강"], [27419, "1-5. 사업", "F-2-1. 운영비"], [27420, "1-5. 사업", "F-2-1. 운영비"], [27536, "1-2. 부부", "C-4-0. 건강"], [27538, "1-2. 부부", "C-4-0. 건강"], [27744, "1-2. 부부", "C-4-0. 건강"], [27761, "1-2. 부부", "C-4-0. 건강"], [27767, "1-1. 생활비", "B-1-1. 장보기"], [27791, "1-5. 사업", "F-2-1. 운영비"], [27855, "1-5. 사업", "F-2-1. 운영비"], [27889, "1-5. 사업", "F-2-1. 운영비"], [28014, "1-5. 사업", "F-2-1. 운영비"], [28078, "1-5. 사업", "F-2-1. 운영비"], [28140, "1-5. 사업", "F-2-1. 운영비"], [28263, "1-5. 사업", "F-2-1. 운영비"], [28284, "1-5. 사업", "F-2-1. 운영비"], [28287, "1-2. 부부", "C-4-0. 건강"], [28336, "1-5. 사업", "F-2-1. 운영비"], [28340, "1-1. 생활비", "B-3-0. 공과금"], [28406, "1-5. 사업", "F-2-1. 운영비"], [28617, "1-2. 부부", "C-4-0. 건강"], [28814, "1-2. 부부", "C-4-0. 건강"], [28837, "1-1. 생활비", "B-1-1. 장보기"], [29089, "1-4. 김봄", "E-1-0. 김봄 예산"], [29243, "1-4. 김봄", "E-1-0. 김봄 예산"], [29267, "1-5. 사업", "F-2-1. 운영비"], [29268, "1-5. 사업", "F-2-1. 운영비"], [29367, "1-5. 사업", "F-2-1. 운영비"], [29714, "1-3. 부부 외", "D-1-0. 가족만남비"], [29823, "1-1. 생활비", "B-4-1. 구독비"], [29955, "1-3. 부부 외", "D-1-0. 가족만남비"], [30227, "1-1. 생활비", "B-4-0. 통신비"], [30247, "1-4. 김봄", "E-1-0. 김봄 예산"], [30431, "1-1. 생활비", "B-2-1. 지혜 용돈"], [30643, "1-1. 생활비", "B-1-0. 외식비"], [30724, "1-4. 김봄", "E-1-0. 김봄 예산"], [30733, "1-4. 김봄", "E-1-0. 김봄 예산"], [30761, "1-3. 부부 외", "D-1-0. 가족만남비"], [30810, "1-2. 부부", "C-4-0. 건강"], [30814, "1-4. 김봄", "E-1-0. 김봄 예산"], [30816, "1-2. 부부", "C-2-0. 쇼핑,의류"], [30817, "1-4. 김봄", "E-1-0. 김봄 예산"], [30823, "1-3. 부부 외", "D-1-0. 가족만남비"], [30835, "1-4. 김봄", "E-1-0. 김봄 예산"], [30837, "1-4. 김봄", "E-1-0. 김봄 예산"], [30884, "1-4. 김봄", "E-1-0. 김봄 예산"], [30906, "1-3. 부부 외", "D-1-0. 가족만남비"], [30922, "1-4. 김봄", "E-1-0. 김봄 예산"], [30929, "1-4. 김봄", "E-1-0. 김봄 예산"], [30937, "1-5. 사업", "F-2-1. 운영비"], [30956, "1-4. 김봄", "E-1-0. 김봄 예산"], [30957, "1-4. 김봄", "E-1-0. 김봄 예산"], [30963, "1-3. 부부 외", "D-1-0. 가족만남비"], [31035, "1-1. 생활비", "B-2-1. 지혜 용돈"], [31283, "1-2. 부부", "C-1-0. 여행경비"], [31482, "1-5. 사업", "F-2-1. 운영비"], [31483, "1-5. 사업", "F-2-1. 운영비"], [31484, "1-5. 사업", "F-2-1. 운영비"], [31485, "1-5. 사업", "F-2-1. 운영비"], [31486, "1-5. 사업", "F-2-1. 운영비"], [31487, "1-5. 사업", "F-2-1. 운영비"], [31488, "1-5. 사업", "F-2-1. 운영비"], [31489, "1-5. 사업", "F-2-1. 운영비"], [31490, "1-5. 사업", "F-2-1. 운영비"], [31491, "1-5. 사업", "F-2-1. 운영비"], [31492, "1-5. 사업", "F-2-1. 운영비"], [31493, "1-5. 사업", "F-2-1. 운영비"], [31494, "1-5. 사업", "F-2-1. 운영비"], [31495, "1-5. 사업", "F-2-1. 운영비"], [31496, "1-5. 사업", "F-2-1. 운영비"], [31497, "1-5. 사업", "F-2-1. 운영비"], [31498, "1-5. 사업", "F-2-1. 운영비"], [31499, "1-5. 사업", "F-2-1. 운영비"], [31500, "1-5. 사업", "F-2-1. 운영비"], [31501, "1-5. 사업", "F-2-1. 운영비"], [31502, "1-5. 사업", "F-2-1. 운영비"], [31514, "1-5. 사업", "F-2-1. 운영비"], [31515, "1-5. 사업", "F-2-1. 운영비"], [31516, "1-5. 사업", "F-2-1. 운영비"], [31517, "1-5. 사업", "F-2-1. 운영비"], [31524, "1-5. 사업", "F-2-1. 운영비"], [31525, "1-5. 사업", "F-2-1. 운영비"], [32072, "1-2. 부부", "C-4-1. 의료비"]]){st[i]={to:m+' > '+sb,ok:true}}st.__seed2=1;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){document.getElementById('rvWarn').textContent='⚠ 이 브라우저에는 저장되지 않습니다. 닫기 전에 「수정 목록」을 내려받아 주십시오.'}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won=n=>Math.round(n).toLocaleString('ko-KR');
+const ALL=[], seen={};
+RAW_ROWS.forEach((r,i)=>{const k=[r[0],r[1],r[5],r[6],r[7]].join('|');seen[k]=(seen[k]||0)+1; if(r[0]>='2026-01'&&r[0]<'2026-12'&&PK[r[3]])ALL.push({i,r,n:seen[k]})});
+const TARGETS=[...new Set(ALL.map(x=>x.r[3]+' > '+x.r[4]))].sort();
+const sel=new Set(); let shown=[];
+const menu=document.querySelector('.sidebar .menu'), ref=menu.querySelector('[data-page-target="flow"]');
+const btn=ref.cloneNode(true); btn.dataset.pageTarget='fix'; btn.classList.remove('active'); btn.innerHTML='<span class="nav-icon">✎</span>분류 검토'; ref.after(btn);
+const sec=document.createElement('section'); sec.className='page'; sec.dataset.page='fix';
+const opt=(v,l)=>`<option value="${esc(v)}">${esc(l||v)}</option>`;
+sec.innerHTML=`<style>
+[data-page="fix"] .rv-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+[data-page="fix"] select,[data-page="fix"] input[type=search],[data-page="fix"] button{font:inherit;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#111827}
+[data-page="fix"] button{cursor:pointer}[data-page="fix"] button.main{background:#111827;color:#fff}
+[data-page="fix"] .rv-wrap{overflow:auto;max-height:60vh;background:#fff;color:#111827;border-radius:12px;border:1px solid #e5e7eb}
+[data-page="fix"] table{width:100%;border-collapse:collapse;font-size:13px}[data-page="fix"] th,[data-page="fix"] td{padding:7px 8px;border-bottom:1px solid #eef2f7;text-align:left;white-space:nowrap}
+[data-page="fix"] th{position:sticky;top:0;background:#f8fafc}[data-page="fix"] td.num{text-align:right}
+[data-page="fix"] tr.ok{background:#ecfdf5}[data-page="fix"] tr.draft{background:#fffbeb}
+[data-page="fix"] .rv-sum{background:#fff;color:#111827;border-radius:12px;padding:12px;border:1px solid #e5e7eb}
+</style>
+<div class="page-head"><h2>분류 검토</h2><span class="page-note">2026년 1~11월 · 승인해도 다른 화면의 숫자는 원본 반영 전까지 바뀌지 않습니다</span></div>
+<div class="page-body">
+<div class="rv-sum" id="rvSum"></div>
+<div class="rv-bar">
+<select id="rvType">${opt('A',TYPE.A)}${opt('B',TYPE.B)}${opt('C',TYPE.C)}${opt('all','전체 거래')}${opt('done','승인한 건')}</select>
+<select id="rvMonth">${opt('','전체 월')}${Array.from({length:11},(_,i)=>opt(String(i+1).padStart(2,'0'),(i+1)+'월')).join('')}</select>
+<select id="rvOwner">${opt('','전체 사용자')}${opt('지혜')}${opt('성현')}</select>
+<input type="search" id="rvQ" placeholder="거래처·메모·소분류 검색">
+</div>
+<div class="rv-bar">
+<select id="rvTo"><option value="">바꿀 분류 선택</option>${TARGETS.map(t=>opt(t,'['+PK[t.split(' > ')[0]]+'] '+t)).join('')}</select>
+<button id="rvApply">선택 건에 적용</button><button id="rvSug">선택 건에 제안 적용</button>
+<button id="rvOk" class="main">선택 승인</button><button id="rvUndo">선택 취소(원래대로)</button>
+<button id="rvOut">승인 수정 목록 내려받기</button>
+</div>
+<details id="rvGrp" style="margin:6px 0"><summary style="cursor:pointer"><b>거래처별 묶음 보기</b> (현재 조건의 상위 40곳 · 거래처를 누르면 검색됩니다)</summary><div class="rv-wrap" style="max-height:30vh"><table><thead><tr><th>거래처</th><th>건수</th><th>합계</th><th>현재 분류(건수)</th></tr></thead><tbody id="rvGB"></tbody></table></div></details>
+<div id="rvWarn" style="color:#b45309"></div><div id="rvInfo"></div>
+<div class="rv-wrap"><table><thead><tr><th><input type="checkbox" id="rvAll" aria-label="보이는 건 모두 선택"></th><th>일자</th><th>사용자</th><th>거래처</th><th>메모·결제</th><th>금액</th><th>현재 분류</th><th>제안</th><th>바꿀 분류</th><th>상태</th><th>근거</th></tr></thead><tbody id="rvBody"></tbody></table></div>
+</div>`;
+document.querySelector('.page[data-page="flow"]').after(sec);
+const $=id=>sec.querySelector('#'+id);
+const sug=i=>CAND[i]&&CAND[i][1]?CAND[i][1].join(' > '):'';
+function summary(){
+ const d={}; POCKETS.forEach(p=>d[p]=0); let n=0,draft=0;
+ for(const x of ALL){const s=st[x.i]; if(!s)continue; if(!s.ok){draft++;continue} n++; const a=PK[x.r[3]], b=PK[s.to.split(' > ')[0]]; d[a]+=x.r[7]; d[b]-=x.r[7];}
+ $('rvSum').innerHTML=`<b>승인 ${n}건 · 승인 대기 ${draft}건</b> — 승인분의 주머니별 지출 증감: `+POCKETS.map(p=>`${p} ${d[p]>0?'+':''}${won(d[p])}원`).join(' · ');
+}
+function render(){
+ const t=$('rvType').value,m=$('rvMonth').value,o=$('rvOwner').value,q=$('rvQ').value.trim().toLowerCase();
+ const list=ALL.filter(x=>(t==='all'||(t==='done'?st[x.i]?.ok:CAND[x.i]?.[0]===t))&&(!m||x.r[0].slice(5,7)===m)&&(!o||x.r[1]===o)&&(!q||[x.r[3],x.r[4],x.r[5],x.r[6]].join(' ').toLowerCase().includes(q)));
+ shown=list.slice(0,400);
+ $('rvInfo').textContent=`${won(list.length)}건 · 합계 ${won(list.reduce((s,x)=>s+x.r[7],0))}원`+(list.length>400?' · 앞의 400건만 표시합니다. 월·검색어로 좁혀 주십시오.':'');
+ $('rvBody').innerHTML=shown.map(({i,r})=>{const s=st[i];return `<tr class="${s?(s.ok?'ok':'draft'):''}"><td><input type="checkbox" data-i="${i}" ${sel.has(i)?'checked':''}></td><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[5])}</td><td>${esc(r[6])}</td><td class="num">${won(r[7])}</td><td>[${PK[r[3]]}] ${esc(r[4])}</td><td>${sug(i)?'['+PK[CAND[i][1][0]]+'] '+esc(CAND[i][1][1]):'-'}</td><td>${s?'['+PK[s.to.split(' > ')[0]]+'] '+esc(s.to.split(' > ')[1]):'-'}</td><td>${s?(s.ok?'승인':'승인 대기'):''}</td><td>${esc(CAND[i]?.[2]||'')}</td></tr>`}).join('');
+ {const g={};list.forEach(x=>{const k=x.r[5];const o=g[k]||(g[k]={n:0,s:0,c:{}});o.n++;o.s+=x.r[7];const c='['+PK[x.r[3]]+'] '+x.r[4];o.c[c]=(o.c[c]||0)+1});
+ $('rvGB').innerHTML=Object.entries(g).sort((a,b)=>b[1].n-a[1].n).slice(0,40).map(([k,o])=>`<tr data-m="${esc(k)}" style="cursor:pointer"><td>${esc(k)}</td><td class="num">${o.n}</td><td class="num">${won(o.s)}</td><td>${Object.entries(o.c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([c,n])=>esc(c)+' ('+n+')').join(' / ')}</td></tr>`).join('')}
+ $('rvAll').checked=shown.length>0&&shown.every(x=>sel.has(x.i));
+ summary();
+}
+const done=()=>{save();render()};
+sec.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='rvAll'){shown.forEach(x=>t.checked?sel.add(x.i):sel.delete(x.i));render()}
+ else if(t.dataset.i){t.checked?sel.add(+t.dataset.i):sel.delete(+t.dataset.i)}
+ else if(['rvType','rvMonth','rvOwner'].includes(t.id)){sel.clear();render()}});
+$('rvGB').onclick=e=>{const r=e.target.closest('tr[data-m]');if(r){$('rvQ').value=r.dataset.m;sel.clear();render()}};
+$('rvQ').oninput=()=>{sel.clear();render()};
+const need=()=>{if(!sel.size){$('rvWarn').textContent='먼저 거래를 선택해 주십시오.';return false}$('rvWarn').textContent='';return true};
+$('rvApply').onclick=()=>{if(!need())return; const to=$('rvTo').value; if(!to){$('rvWarn').textContent='바꿀 분류를 선택해 주십시오.';return} sel.forEach(i=>st[i]={to,ok:false});done()};
+$('rvSug').onclick=()=>{if(!need())return; let skip=0; sel.forEach(i=>{const to=sug(i); to?st[i]={to,ok:false}:skip++}); done(); if(skip)$('rvWarn').textContent=`제안이 없는 ${skip}건은 직접 분류를 선택해 주십시오.`};
+$('rvOk').onclick=()=>{if(!need())return; let skip=0; sel.forEach(i=>{st[i]?st[i].ok=true:skip++}); sel.clear(); done(); if(skip)$('rvWarn').textContent=`바꿀 분류가 없는 ${skip}건은 승인하지 않았습니다.`};
+$('rvUndo').onclick=()=>{if(!need())return; sel.forEach(i=>delete st[i]); sel.clear(); done()};
+function exportRows(){return ALL.filter(x=>st[x.i]?.ok).map(({i,r,n})=>{const [main,sub]=st[i].to.split(' > ');return {일자:r[0],사용자:r[1],거래처:r[5],'메모·결제':r[6],금액:r[7],'동일거래 순번':n,'기존 대분류':r[3],'기존 소분류':r[4],'수정 대분류':main,'수정 소분류':sub,'기존 주머니':PK[r[3]],'수정 주머니':PK[main]}})}
+$('rvOut').onclick=()=>{const rows=exportRows(); if(!rows.length){$('rvWarn').textContent='승인한 건이 없습니다.';return} const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'수정 목록'); XLSX.writeFile(wb,'클로드_분류_수정목록.xlsx')};
+document.addEventListener('click',e=>{const b=e.target.closest('.nav-item[data-page-target]'); if(!b)return;
+ setTimeout(()=>{if(b===btn){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p===sec));document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n===btn));document.getElementById('RAW_FINANCE_DASHBOARD_V2')?.removeAttribute('data-pk-on');render()}else{sec.classList.remove('active');btn.classList.remove('active')}},0)});
+render();
+})();
+</script><script id="claude-sidebar">(()=>{
+const KEY='jihye-hide-income-v1';
+let hidden=true;
+try{const v=localStorage.getItem(KEY);if(v!==null)hidden=(v==='1');}catch(e){}
+const st=document.createElement('style');
+st.textContent='.sidebar .menu-label[data-cg]{cursor:pointer;user-select:none}'+
+'.sidebar .menu-label[data-cg]::after{content:" ▾ 숨기기";color:#94a3b8;font-weight:500;margin-left:4px}'+
+'.sidebar .menu-label[data-cg="hidden"]::after{content:" ▸ 펼치기"}'+
+'.sidebar .menu .cg-hide{display:none!important}';
+document.head.appendChild(st);
+let busy=false;
+function apply(){
+  if(busy)return;busy=true;
+  try{
+    const m=document.querySelector('.sidebar .menu');if(!m)return;
+    const kids=[...m.children];
+    const idx=kids.findIndex(k=>k.classList.contains('menu-label')&&k.textContent.replace(/\s/g,'').replace(/▾숨기기|▸펼치기/g,'')==='소득차트');
+    if(idx<0)return;
+    const lb=kids[idx];
+    lb.setAttribute('data-cg',hidden?'hidden':'open');
+    for(let i=idx+1;i<kids.length;i++){
+      if(kids[i].classList.contains('menu-label'))break;
+      kids[i].classList.toggle('cg-hide',hidden);
+    }
+  }finally{busy=false;}
+}
+document.addEventListener('click',e=>{
+  const l=e.target.closest&&e.target.closest('.sidebar .menu-label[data-cg]');
+  if(!l)return;
+  hidden=!hidden;
+  try{localStorage.setItem(KEY,hidden?'1':'0');}catch(err){}
+  apply();
+});
+const boot=()=>{
+  apply();
+  const m=document.querySelector('.sidebar .menu');
+  if(m){new MutationObserver(()=>apply()).observe(m,{childList:true});}
+  setTimeout(apply,500);setTimeout(apply,1500);
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script></body>
 <script>
 (()=>{
   const style=document.createElement('style');
