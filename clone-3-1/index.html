@@ -2219,7 +2219,8 @@ const bumpPage=()=>{const a=document.querySelector('.workspace .page.active');if
   if(!has)continue;const fs=parseFloat(getComputedStyle(e).fontSize);if(fs<MIN-.05){e.style.setProperty('font-size',MIN+'px','important');e.dataset.fz=1;e.dataset.textSizeBumped='true'}}};
 let tm=0,mo;const OPT={childList:true,subtree:true,attributes:true,attributeFilter:['class','style']};
 const RO=new WeakSet();const rz=new ResizeObserver(()=>sched());
-const run=()=>{try{mo.disconnect();movePk();pageFlow();fixCharts();bumpPage();document.querySelectorAll('.workspace .page.active svg').forEach(v=>{if(!RO.has(v)){RO.add(v);rz.observe(v)}});setTimeout(()=>{bumpPage();try{if(document.querySelector('.page.active[data-page=cashflow]')&&typeof cfFit==='function')cfFit()}catch(_){}},150)}catch(e){console.error(e)}finally{setTimeout(()=>mo.observe(ws,OPT),200)}};
+const COL=new Set();const collapseMajor=()=>{const a=document.querySelector('.workspace .page.active');if(!a)return;const pid=a.dataset.page;if(pid!=='review'&&pid!=='review13')return;const b=a.querySelector('[data-review-level-toggle="major"]');if(!b)return;const key=pid+'|'+(document.querySelector('.nav-item.active[data-mod]')?'m':'o');if(COL.has(key))return;COL.add(key);if(b.dataset.state==='expanded')b.click()};
+const run=()=>{try{mo.disconnect();movePk();collapseMajor();pageFlow();fixCharts();bumpPage();document.querySelectorAll('.workspace .page.active svg').forEach(v=>{if(!RO.has(v)){RO.add(v);rz.observe(v)}});setTimeout(()=>{bumpPage();try{if(document.querySelector('.page.active[data-page=cashflow]')&&typeof cfFit==='function')cfFit()}catch(_){}},150)}catch(e){console.error(e)}finally{setTimeout(()=>mo.observe(ws,OPT),200)}};
 const sched=()=>{clearTimeout(tm);tm=setTimeout(run,120)};
 const ws=document.querySelector('.workspace');if(!ws)return;
 mo=new MutationObserver(sched);mo.observe(ws,OPT);
