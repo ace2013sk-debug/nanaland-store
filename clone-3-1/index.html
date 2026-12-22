@@ -2065,7 +2065,7 @@ const D=[['bucket','버킷 주머니','☆','#6a4ce2','이루고 싶은 꿈','�
  ['share','나눔 주머니','♡','#00a884','나누고 싶은 것','공주 부모님과 춘천 부모님께 나누고 싶은 것(집, 차, 생활비, 용돈)을 담는 주머니입니다. 일시로 드리는 것(집·차)과 정기로 드리는 것(생활비·용돈)을 구분해 채워 갑니다.']];
 const DR={bucket:[{id:'b1',n:'해외살이',d:'해외에서 사는 꿈을 이루기 위해 모아 가는 주머니입니다.'},{id:'b2',n:'나의 공간(커뮤니티) 운영',d:'나의 공간 또는 커뮤니티를 운영하기 위해 모아 가는 주머니입니다.'},{id:'b3',n:'패시브 인컴 월 2,000만원',d:'모으는 돈이 아니라 달성할 월 소득 목표입니다. 현재 월 패시브 소득을 목표로 나눈 만큼 채웁니다.',goal:2000,tl:'목표 월 소득(만원)',sl:'현재 월 패시브 소득(만원)'}],
  share:[{id:'s1',g:'공주 부모님',n:'집',d:'공주 부모님께 드리는 집(일시).'},{id:'s2',g:'공주 부모님',n:'차',d:'공주 부모님께 드리는 차(일시).'},{id:'s3',g:'공주 부모님',n:'생활비',d:'공주 부모님께 정기로 드리는 생활비.'},{id:'s4',g:'춘천 부모님',n:'차',d:'춘천 부모님께 드리는 차(일시).'},{id:'s5',g:'춘천 부모님',n:'용돈',d:'춘천 부모님께 정기로 드리는 용돈.'}]};
-const css=document.createElement('style');css.textContent='.cg-intro{background:#f6f8ff;border:1px solid #dfe4f4;border-left:4px solid #3f5ee8;border-radius:10px;padding:12px 16px;margin:12px 14px 4px;font-size:13px;line-height:1.75;color:#1b2140}.cg-intro b{display:block;font-size:14px;margin-bottom:3px}.cg-pg{padding:0 0 20px}.cg-tile{background:#fff;border:1px solid #dfe4f4;border-radius:14px;padding:14px 16px;cursor:pointer}.cg-tile:hover{border-color:#3f5ee8}.cg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 14px}.cg-seg{display:flex;gap:10px;margin:14px 14px 0}.cg-seg button{flex:1;text-align:left;padding:12px 16px;border-radius:14px;border:2px solid #dfe4f4;background:#fff;color:#1b2140;cursor:pointer;font-size:16px;font-weight:700;line-height:1.3;transition:all .15s}.cg-seg button small{display:block;font-size:11px;font-weight:500;opacity:.75}.cg-seg button:hover{border-color:var(--ac)}.cg-seg button.on{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 4px 14px rgba(27,33,64,.18)}.cg-hero{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:14px 14px 0;padding:14px 20px;border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--ac) 16%,#fff),#fff);border:1px solid color-mix(in srgb,var(--ac) 35%,#fff)}.cg-hero .big{font-size:38px;font-weight:800;color:var(--ac);line-height:1.1}.cg-hero .un{font-size:16px;font-weight:700;color:var(--ac)}.cg-hero .sb{font-size:13px;color:#445}.page.active[data-page=lifeOne],.page.active[data-page=values],.page.active[data-page=dreams],.page.active[data-page=trendFlow],.page.active[data-page=pocket]{overflow-y:auto!important;overflow-x:hidden!important}.page.active[data-page=values] .page-body,.page.active[data-page=trendFlow] .page-body,.page.active[data-page=dreams] .page-body,.page.active[data-page=lifeOne] .page-body{overflow:visible!important;height:auto!important;max-height:none!important}.cg-pg{padding-bottom:40px}#cg-legacy{display:none}#cg-legacy.open{display:block;border-top:1px dashed #c9d1ec;margin-top:4px;padding-top:4px}#cg-legtog{opacity:.75;font-size:12px}#cg-eff svg,#cg-share svg,#cg-spend svg{max-height:none!important}.cg-slot>div{margin:12px 14px!important}.cg-md{display:grid;grid-template-columns:300px 1fr;gap:14px;margin:12px 14px}.cg-ml{background:#fff;border:1px solid #dfe4f4;border-radius:14px;padding:8px}.cg-ml .gh{font-size:12px;color:#667;margin:8px 8px 4px;font-weight:700}.cg-mi{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;cursor:pointer;border:2px solid transparent}.cg-mi:hover{background:#f3f5fc}.cg-mi.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,#fff)}.cg-mi b{display:block;font-size:14px}.cg-mi small{font-size:11px;color:#667}.cg-dt{background:#fff;border:1px solid #dfe4f4;border-radius:14px;padding:20px 24px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}.cg-dt h3{margin:0 0 6px;font-size:22px}.cg-dt label{display:block;font-size:12px;color:#445;margin:12px 0 3px}.cg-dt input{width:200px;padding:8px 10px;border:1px solid #c9d1ec;border-radius:8px;font-size:14px}';document.head.appendChild(css);
+const css=document.createElement('style');css.textContent='.cg-intro{background:#f6f8ff;border:1px solid #dfe4f4;border-left:4px solid #3f5ee8;border-radius:10px;padding:12px 16px;margin:12px 14px 4px;font-size:13px;line-height:1.75;color:#1b2140}.cg-intro b{display:block;font-size:14px;margin-bottom:3px}.cg-pg{padding:0 0 20px}.cg-tile{background:#fff;border:1px solid #dfe4f4;border-radius:14px;padding:14px 16px;cursor:pointer}.cg-tile:hover{border-color:#3f5ee8}.cg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 14px}.cg-seg{display:flex;gap:10px;margin:14px 14px 0}.cg-seg button{flex:1;text-align:left;padding:12px 16px;border-radius:14px;border:2px solid #dfe4f4;background:#fff;color:#1b2140;cursor:pointer;font-size:16px;font-weight:700;line-height:1.3;transition:all .15s}.cg-seg button small{display:block;font-size:11px;font-weight:500;opacity:.75}.cg-seg button:hover{border-color:var(--ac)}.cg-seg button.on{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 4px 14px rgba(27,33,64,.18)}.cg-hero{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:14px 14px 0;padding:14px 20px;border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--ac) 16%,#fff),#fff);border:1px solid color-mix(in srgb,var(--ac) 35%,#fff)}.cg-hero .big{font-style:normal;font-size:38px;font-weight:800;color:var(--ac);line-height:1.1}.cg-hero .un{font-size:16px;font-weight:700;color:var(--ac)}.cg-hero .sb{font-size:13px;color:#445}.cg-pg{padding-bottom:0}#cg-legacy{display:none}#cg-legacy.open{display:block;border-top:1px dashed #c9d1ec;margin-top:4px;padding-top:4px}#cg-legtog{opacity:.75;font-size:12px}#cg-eff svg,#cg-share svg,#cg-spend svg{max-height:none!important}.cg-slot>div{margin:12px 14px!important}.cg-md{display:grid;grid-template-columns:300px 1fr;gap:14px;margin:12px 14px}.cg-ml{background:#fff;border:1px solid #dfe4f4;border-radius:14px;padding:8px}.cg-ml .gh{font-size:12px;color:#667;margin:8px 8px 4px;font-weight:700}.cg-mi{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;cursor:pointer;border:2px solid transparent}.cg-mi:hover{background:#f3f5fc}.cg-mi.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,#fff)}.cg-mi b{display:block;font-size:14px}.cg-mi small{font-size:11px;color:#667}.cg-dt{background:#fff;border:1px solid #dfe4f4;border-radius:14px;padding:20px 24px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}.cg-dt h3{margin:0 0 6px;font-size:22px}.cg-dt label{display:block;font-size:12px;color:#445;margin:12px 0 3px}.cg-dt input{width:200px;padding:8px 10px;border:1px solid #c9d1ec;border-radius:8px;font-size:14px}';document.head.appendChild(css);
 const menu=document.querySelector('.sidebar .menu'),ws=document.querySelector('.workspace');
 if(!menu||!ws)return;
 const old=[...menu.querySelectorAll('.nav-item')];const rvs=old.filter(b=>b.dataset.pageTarget==='review');const byId=Object.fromEntries(old.filter(b=>b.dataset.pageTarget!=='review').map(b=>[b.dataset.pageTarget,b]));
@@ -2080,7 +2080,7 @@ const body=id=>document.querySelector('[data-page="'+id+'"] .page-body');
 const fm=x=>(Math.round(x)||0).toLocaleString('ko-KR');
 const segHtml=(L,key)=>'<div class="cg-seg" data-seg="'+key+'">'+L.map(x=>'<button data-k="'+x[0]+'" style="--ac:'+x[3]+'"><span>'+x[2]+' '+x[1]+'</span><small>'+x[4]+'</small></button>').join('')+'</div>';
 const panel=(L,key,pre)=>L.map(x=>'<div data-vp="'+x[0]+'" id="'+pre+x[0]+'" style="--ac:'+x[3]+';display:none"><div class="cg-hero"></div><div class="cg-intro" style="border-left-color:'+x[3]+'"><b>이 탭의 의미 · '+x[1]+'</b>'+x[5]+'</div><div class="cg-slot"></div></div>').join('');
-const setHero=(id,big,un,sb)=>{const h=document.querySelector('#'+id+' .cg-hero');if(h)h.innerHTML='<span class="big">'+big+'</span><span class="un">'+un+'</span><span class="sb">'+sb+'</span>'};
+const setHero=(id,big,un,sb)=>{const h=document.querySelector('#'+id+' .cg-hero');if(h)h.innerHTML='<em class="big" data-fz="k" data-text-size-bumped="true" style="font-size:34px!important">'+big+'</em><span class="un" data-fz="k" data-text-size-bumped="true" style="font-size:15px!important">'+un+'</span><span class="sb" data-fz="k" data-text-size-bumped="true" style="font-size:13px!important">'+sb+'</span>'};
 /* 페이지 골조 */
 sec('lifeOne','우리 인생 한 장');sec('values','가치');sec('dreams','꿈');sec('trendFlow','흐름');
 body('values').innerHTML='<div class="cg-pg">'+segHtml(V,'v')+panel(V,'v','cg-vp-')+'</div>';
@@ -2123,13 +2123,13 @@ R.trendFlow=()=>{ensure();refreshF();showSeg('f',F,'cg-fp-')};bindSeg('f',F,()=>
 let ST={};try{ST=JSON.parse(localStorage.getItem('cg-dreams-v1')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('cg-dreams-v1',JSON.stringify(ST))}catch(e){}};
 let sel={bucket:'b1',share:'s1'},uid=0;
-const pouch=(pct,col,w)=>{const p=Math.max(0,Math.min(1,pct||0)),id='pc'+(++uid),body='M78,62 C8,102 2,205 52,230 C86,248 114,248 148,230 C198,205 192,102 122,62 Z',yT=246-p*184;
- return '<svg viewBox="0 0 200 260" width="'+w+'" height="'+(w*1.3)+'" style="flex:none"><defs><clipPath id="'+id+'"><path d="'+body+'"/></clipPath></defs><path d="'+body+'" fill="#f3f5fc"/><g clip-path="url(#'+id+')"><rect x="0" y="'+yT+'" width="200" height="'+(p*184+4)+'" fill="'+col+'" opacity=".85"/></g><path d="'+body+'" fill="none" stroke="#8a93b5" stroke-width="4" stroke-linejoin="round"/><path d="M64,22 Q100,54 136,22 L124,64 L76,64 Z" fill="#dfe4f4" stroke="#8a93b5" stroke-width="4" stroke-linejoin="round"/><rect x="72" y="58" width="56" height="9" rx="4.5" fill="#8a93b5"/>'+(p<=0?'<text x="100" y="170" text-anchor="middle" font-size="54" font-weight="700" fill="#8a93b5" opacity=".35">₩</text>':'<text x="100" y="170" text-anchor="middle" font-size="34" font-weight="800" fill="'+(p>.55?'#fff':'#1b2140')+'">'+Math.round(p*100)+'%</text>')+'</svg>'};
+const pouch=(pct,col,w,nt)=>{const p=Math.max(0,Math.min(1,pct||0)),id='pc'+(++uid),body='M78,62 C8,102 2,205 52,230 C86,248 114,248 148,230 C198,205 192,102 122,62 Z',yT=246-p*184;
+ return '<svg viewBox="0 0 200 260" width="'+w+'" height="'+(w*1.3)+'" style="flex:none"><defs><clipPath id="'+id+'"><path d="'+body+'"/></clipPath></defs><path d="'+body+'" fill="#f3f5fc"/><g clip-path="url(#'+id+')"><rect x="0" y="'+yT+'" width="200" height="'+(p*184+4)+'" fill="'+col+'" opacity=".85"/></g><path d="'+body+'" fill="none" stroke="#8a93b5" stroke-width="4" stroke-linejoin="round"/><path d="M64,22 Q100,54 136,22 L124,64 L76,64 Z" fill="#dfe4f4" stroke="#8a93b5" stroke-width="4" stroke-linejoin="round"/><rect x="72" y="58" width="56" height="9" rx="4.5" fill="#8a93b5"/>'+(nt?'':p<=0?'<text x="100" y="170" text-anchor="middle" font-size="54" font-weight="700" fill="#8a93b5" opacity=".35">₩</text>':'<text x="100" y="170" text-anchor="middle" font-size="34" font-weight="800" fill="'+(p>.55?'#fff':'#1b2140')+'">'+Math.round(p*100)+'%</text>')+'</svg>'};
 const pctOf=(it)=>{const s=ST[it.id]||{},t=+(s.t||it.goal||0),v=+(s.s||0);return t>0?v/t:0};
 const dreamDraw=()=>{const key=cur.d,L=D.find(x=>x[0]===key),items=DR[key],ac=L[3];let it=items.find(x=>x.id===sel[key])||items[0];
- const mi=items.map((x,i)=>{const pr=pctOf(x),g=key==='share'&&(i===0||items[i-1].g!==x.g)?'<div class="gh">'+x.g+'</div>':'';const s=ST[x.id]||{},has=+(s.t||x.goal||0)>0;return g+'<div class="cg-mi'+(x.id===it.id?' on':'')+'" data-id="'+x.id+'">'+pouch(pr,ac,40)+'<div><b>'+(key==='share'?x.g.replace(' 부모님','')+' · ':'')+x.n+'</b><small>'+(has?'채움 '+Math.round(pr*100)+'%':'목표 입력 대기')+'</small></div></div>'}).join('');
+ const mi=items.map((x,i)=>{const pr=pctOf(x),g=key==='share'&&(i===0||items[i-1].g!==x.g)?'<div class="gh">'+x.g+'</div>':'';const s=ST[x.id]||{},has=+(s.t||x.goal||0)>0;return g+'<div class="cg-mi'+(x.id===it.id?' on':'')+'" data-id="'+x.id+'">'+pouch(pr,ac,40,1)+'<div><b>'+(key==='share'?x.g.replace(' 부모님','')+' · ':'')+x.n+'</b><small>'+(has?'채움 '+Math.round(pr*100)+'%':'목표 입력 대기')+'</small></div></div>'}).join('');
  const s=ST[it.id]||{};
- document.getElementById('cg-dp').innerHTML='<div style="--ac:'+ac+'"><div class="cg-hero"><span class="big">'+(key==='bucket'?'꿈':'나눔')+'</span><span class="un">을 채우는 주머니</span><span class="sb">목록에서 고르면 오른쪽에 크게 보입니다 · 목표액·시기는 공란으로 시작합니다</span></div><div class="cg-intro" style="border-left-color:'+ac+'"><b>이 탭의 의미 · '+L[1]+'</b>'+L[5]+'</div><div class="cg-md" style="--ac:'+ac+'"><div class="cg-ml">'+mi+'</div><div class="cg-dt">'+pouch(pctOf(it),ac,230)+'<div style="flex:1;min-width:260px"><h3>'+(key==='share'?it.g+' · ':'')+it.n+'</h3><div style="font-size:13px;color:#445;line-height:1.7">'+it.d+'</div><label>'+(it.tl||'목표액(만원)')+'</label><input type="number" min="0" data-f="t" value="'+(s.t!==undefined?s.t:(it.goal||''))+'" placeholder="공란(입력 대기)"><label>'+(it.sl||'모은 금액(만원)')+'</label><input type="number" min="0" data-f="s" value="'+(s.s!==undefined?s.s:'')+'" placeholder="[확인 필요]"><label>시기</label><input type="text" data-f="w" value="'+(s.w||'')+'" placeholder="공란(입력 대기)"><div style="font-size:11px;color:#667;margin-top:8px">입력값은 이 브라우저에만 저장됩니다.</div></div></div></div></div>';
+ document.getElementById('cg-dp').innerHTML='<div style="--ac:'+ac+'"><div class="cg-hero"><em class="big" data-fz="k" data-text-size-bumped="true" style="font-size:34px!important">'+(key==='bucket'?'꿈':'나눔')+'</em><span class="un" data-text-size-bumped="true" style="font-size:15px!important">을 채우는 주머니</span><span class="sb" data-text-size-bumped="true" style="font-size:13px!important">목록에서 고르면 오른쪽에 크게 보입니다 · 목표액·시기는 공란으로 시작합니다</span></div><div class="cg-intro" style="border-left-color:'+ac+'"><b>이 탭의 의미 · '+L[1]+'</b>'+L[5]+'</div><div class="cg-md" style="--ac:'+ac+'"><div class="cg-ml">'+mi+'</div><div class="cg-dt">'+pouch(pctOf(it),ac,330)+'<div style="flex:1;min-width:260px"><h3>'+(key==='share'?it.g+' · ':'')+it.n+'</h3><div style="font-size:13px;color:#445;line-height:1.7">'+it.d+'</div><label>'+(it.tl||'목표액(만원)')+'</label><input type="number" min="0" data-f="t" value="'+(s.t!==undefined?s.t:(it.goal||''))+'" placeholder="공란(입력 대기)"><label>'+(it.sl||'모은 금액(만원)')+'</label><input type="number" min="0" data-f="s" value="'+(s.s!==undefined?s.s:'')+'" placeholder="[확인 필요]"><label>시기</label><input type="text" data-f="w" value="'+(s.w||'')+'" placeholder="공란(입력 대기)"><div style="font-size:11px;color:#667;margin-top:8px">입력값은 이 브라우저에만 저장됩니다.</div></div></div></div></div>';
  const dp=document.getElementById('cg-dp');dp.querySelectorAll('.cg-mi').forEach(e=>e.onclick=()=>{sel[key]=e.dataset.id;dreamDraw()});
  dp.querySelectorAll('.cg-dt input').forEach(i=>i.onchange=()=>{ST[it.id]=Object.assign(ST[it.id]||{},{[i.dataset.f]:i.value});save();dreamDraw()})};
 R.dreams=()=>{showSeg('d',D,null);dreamDraw()};bindSeg('d',D,()=>{showSeg('d',D,null);dreamDraw()});
@@ -2139,6 +2139,92 @@ R.lifeOne=()=>{const s=document.querySelector('[data-page="lifeOne"]');intro(s,'
  b.innerHTML='<div class="cg-grid">'+T.map(t=>'<div class="cg-tile" data-go="'+t[0]+'"><b style="font-size:15px">'+t[1]+'</b><div style="font-size:12px;color:#667;margin:3px 0 8px">'+t[2]+'</div><div style="font-size:13px">'+t[3]+'</div></div>').join('')+'</div><div style="font-size:12px;color:#667;margin:0 14px">각 칸을 누르면 해당 장으로 이동합니다. 이 장의 핵심 숫자는 각 장의 구성이 확정되면 채웁니다.</div>';
  b.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>window.rawFinanceApp.setPage(e.dataset.go))};
 let usr=0;document.addEventListener('click',e=>{if(e.isTrusted)usr=1},true);const go=()=>{if(usr)return;if(window.rawFinanceApp&&window.rawFinanceApp.setPage){window.rawFinanceApp.setPage('lifeOne')}else setTimeout(go,300)};[600,2000,4000].forEach(t=>setTimeout(go,t));
+})();
+</script><script id="claude-fit">(function(){
+const MIN=13;
+const css=document.createElement('style');css.id='cg-fit-css';css.textContent=`
+.workspace,.workspace *{scrollbar-width:none!important}
+.workspace *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.workspace .page.active{overflow:hidden!important}
+[data-cgp-hide]{display:none!important}
+[data-page=flow] .page-body>div{overflow:hidden!important}
+#flowTable{max-height:none!important;overflow:visible!important}
+[data-page=flow] .page-body>div>div[data-cgp-hide]~*{}
+[data-page=flow] .page-body>div>div:not([data-cgp-hide]):not(.cg-fseg){min-height:0;overflow:auto;flex:0 1 auto}
+.page.active[data-page=lifeOne],.page.active[data-page=values],.page.active[data-page=dreams],.page.active[data-page=trendFlow],.page.active[data-page=pocket]{display:flex!important;flex-direction:column;overflow:hidden!important}
+.page.active[data-page=lifeOne] .page-body,.page.active[data-page=values] .page-body,.page.active[data-page=dreams] .page-body,.page.active[data-page=trendFlow] .page-body{flex:1 1 auto;min-height:0;height:auto!important;overflow:hidden!important}
+.page.active[data-page=pocket] .page-body{flex:1 1 auto;min-height:0;height:auto!important;display:flex;flex-direction:column}
+.page.active[data-page=pocket] .pk-root{flex:1 1 auto;min-height:0;height:auto!important}
+.page.active[data-page=review],.page.active[data-page=review13],.page.active[data-page=fix],.page.active[data-page=reviewItem]{display:flex!important;flex-direction:column}
+.page.active[data-page=review]>.page-body,.page.active[data-page=review13]>.page-body,.page.active[data-page=fix]>.page-body,.page.active[data-page=reviewItem]>.page-body{flex:1 1 auto;min-height:0;height:auto!important}
+.page.active[data-page=fix]>.page-body{display:flex!important;flex-direction:column}
+.page.active[data-page=fix] .rv-wrap{max-height:none!important}
+.page.active[data-page=fix] details+*{}
+.page.active[data-page=fix] .page-body>.rv-wrap:last-child{flex:1 1 auto;min-height:0}
+.cg-intro{font-size:13px!important;line-height:1.55!important;padding:8px 14px!important;margin:8px 14px 0!important}
+.cg-pg{height:100%;display:flex;flex-direction:column;padding:0!important;min-height:0}
+.cg-seg{flex:none;margin:8px 14px 0!important}.cg-seg button{padding:8px 14px!important;font-size:15px!important}.cg-seg button small{font-size:13px!important}
+.cg-pg>[data-vp]:not([style*="display: none"]):not([style*="display:none"]){display:grid!important;grid-template-columns:minmax(320px,32%) 1fr;grid-template-rows:auto minmax(0,1fr);gap:0 0;flex:1 1 auto;min-height:0}
+.cg-pg>[data-vp] .cg-hero{margin:8px 0 0 14px!important;padding:8px 16px!important;align-self:stretch;flex-direction:column;align-items:flex-start;gap:2px}
+.cg-pg>[data-vp] .cg-hero .big{font-size:34px!important}.cg-pg>[data-vp] .cg-hero .un{font-size:15px!important}.cg-pg>[data-vp] .cg-hero .sb{font-size:13px!important}
+.cg-pg>[data-vp]>.cg-intro{margin:8px 14px 0 12px!important;align-self:stretch}
+.cg-pg>[data-vp]>.cg-slot{grid-column:1/3;min-height:0;display:flex;flex-direction:column}
+.cg-slot>div{margin:8px 14px 0!important;flex:1 1 auto;min-height:0;display:flex!important;flex-direction:column;overflow:hidden}
+.cg-slot>div>#cg-share-chart,.cg-slot>div>#cg-spend-chart,.cg-slot>div>#cg-eff-chart,.cg-slot>div>#cg-cho-chart{flex:1 1 auto;min-height:0}
+.cg-slot>div>div>svg,.cg-slot>div>#cg-share-chart>svg,.cg-slot>div>#cg-spend-chart>svg,.cg-slot>div>#cg-eff-chart>svg,.cg-slot>div>#cg-cho-chart>svg{width:100%!important;height:100%!important;max-height:none!important}
+.cg-slot details{flex:none}
+#cg-vp-sta .cg-slot>div{display:block!important}
+.cg-md{margin:8px 14px 12px!important;flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}.cg-ml{overflow:hidden}.cg-dt{overflow:hidden}
+.cg-pg>#cg-dp{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}.cg-pg>#cg-dp>div{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}.cg-pg>#cg-dp .cg-hero{margin:8px 14px 0!important;padding:8px 16px!important}.cg-grid{margin:10px 14px!important}.cg-tile{padding:12px 14px}
+.page.active[data-page=pocket] .pk-cards>#cg-rate{margin:0!important;background:#fff;border:1px solid #dfe4f4;border-radius:18px;padding:12px 14px;overflow:hidden;min-width:0;min-height:0;box-shadow:0 8px 22px rgba(65,77,125,.07)}
+.page.active[data-page=pocket] .pk-lower{flex:0 0 312px!important}
+.page.active[data-page=pocket] .pk-card{gap:5px!important;padding:10px 14px!important}.page.active[data-page=pocket] .pk-top{padding-top:4px!important;gap:1px!important}.page.active[data-page=pocket] .pk-nums{gap:3px!important}.page.active[data-page=pocket] .pk-flow{margin:0!important}
+.page.active[data-page=pocket]>.cg-intro,.page.active[data-page=review]>.cg-intro{margin:4px 14px 0!important;padding:5px 12px!important}
+.page.active[data-page=pocket]>.cg-intro b,.page.active[data-page=review]>.cg-intro b{display:inline;margin:0 8px 0 0}
+.page.active[data-page=pocket] .pk-notes{margin:2px 0 0!important}
+`;document.head.appendChild(css);
+/* 현재 탭: 소득 대비 카드를 하단 패널 옆으로 */
+const movePk=()=>{const pb=document.querySelector('[data-page="pocket"] .page-body');if(!pb)return;const r=pb.querySelector(':scope > #cg-rate'),l=pb.querySelector('.pk-cards');if(r&&l)l.appendChild(r)};
+
+/* 근로·투자 흐름: 표 9개를 탭으로 나눠 한 화면에 한 표씩 */
+const FP={i:0};
+const pageFlow=()=>{const sc=document.querySelector('[data-page="flow"] .page-body > div');if(!sc||sc.querySelector(':scope > .cg-fseg'))return;
+ const kids=[...sc.children];const blocks=kids.slice(2).filter(k=>k.tagName==='DIV'&&k.querySelector(':scope > b')&&k.offsetHeight>20);if(blocks.length<3)return;
+ const lab=b=>{const t=b.querySelector(':scope > b').textContent.trim();return t.replace(/\s*\(.*$/,'').replace(/^\d{4}년 /,'')};
+ const g=document.createElement('div');g.className='cg-fseg';g.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;flex:none';
+ blocks.forEach((b,i)=>{const x=document.createElement('button');x.textContent=lab(b);x.dataset.i=i;x.dataset.textSizeBumped='true';x.style.cssText='font-size:13px!important;padding:5px 12px;border-radius:999px;border:1.5px solid #c9d1ec;background:#fff;color:#1b2140;font-weight:700;cursor:pointer';x.onclick=()=>{FP.i=i;show()};g.appendChild(x)});
+ blocks[0].parentNode.insertBefore(g,blocks[0]);
+ const show=()=>{blocks.forEach((b,i)=>b.toggleAttribute('data-cgp-hide',i!==FP.i));g.querySelectorAll('button').forEach((x,i)=>{const on=i===FP.i;x.style.background=on?'#3f5ee8':'#fff';x.style.color=on?'#fff':'#1b2140';x.style.borderColor=on?'#3f5ee8':'#c9d1ec'})};
+ if(FP.i>=blocks.length)FP.i=0;show();
+ kids.slice(2).forEach(k=>{if(!blocks.includes(k)&&k.offsetHeight<20)k.setAttribute('data-cgp-hide','')})};
+
+/* 캔버스 차트(축·범례) 글자 하한 */
+const fixCharts=()=>{const C=window.Chart;if(!C||!C.instances)return;try{if(C.defaults&&C.defaults.font&&C.defaults.font.size<MIN)C.defaults.font.size=MIN}catch(_){}
+ Object.values(C.instances).forEach(c=>{if(!c||c.__cgfx)return;let ch=false;const seen=new Set();
+  const w=(x,d)=>{if(!x||typeof x!=='object'||d>7||seen.has(x)||Array.isArray(x))return;seen.add(x);for(const k of Object.keys(x)){if(k==='data'||k==='_context'||k.startsWith('_'))continue;let v;try{v=x[k]}catch(_){continue}
+    if(k==='font'&&v&&typeof v==='object'&&typeof v.size==='number'&&v.size<MIN){try{v.size=MIN;ch=true}catch(_){}}
+    else if(k==='font'&&typeof v==='function'){const fn=v;try{x[k]=function(){const r=fn.apply(this,arguments)||{};return Object.assign({},r,{size:Math.max(MIN,r.size||MIN)})};ch=true}catch(_){}}
+    else w(v,d+1)}};
+  try{w(c.options,0);c.__cgfx=1;if(ch)c.update('none')}catch(e){console.error(e)}})};
+/* 글자 크기 하한: 사이드바 본문 크기(13px)까지 */
+const AZ=()=>parseFloat(getComputedStyle(document.querySelector('.dashboard-viewport>.app')||document.body).zoom)||1;
+const SKIP=e=>e.closest('.sidebar,header.top,.cg-nofit');
+const bumpPage=()=>{const a=document.querySelector('.workspace .page.active');if(!a)return;
+ a.querySelectorAll('svg text').forEach(e=>{if(e.closest('.cg-mi,.cg-dt svg,[aria-hidden]'))return;if(e.dataset.fz){e.style.fontSize='';}});
+ const els=a.querySelectorAll('*');
+ for(const e of els){const tn=e.tagName;if(tn==='SCRIPT'||tn==='STYLE')continue;
+  if(e instanceof SVGElement){if(tn!=='text')continue;if(e.closest('.cg-mi,.cg-dt svg,[aria-hidden]'))continue;const fs=parseFloat(getComputedStyle(e).fontSize);let sc=1;try{sc=(e.getScreenCTM().a||1)/AZ()}catch(_){}if(fs*sc<MIN-.2){e.style.fontSize=(MIN/sc).toFixed(2)+'px';e.dataset.fz=1}continue}
+  if(e.dataset.fz)continue;
+  const has=tn==='INPUT'||tn==='SELECT'||tn==='BUTTON'||tn==='TEXTAREA'||[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+  if(!has)continue;const fs=parseFloat(getComputedStyle(e).fontSize);if(fs<MIN-.05){e.style.setProperty('font-size',MIN+'px','important');e.dataset.fz=1;e.dataset.textSizeBumped='true'}}};
+let tm=0,mo;const OPT={childList:true,subtree:true,attributes:true,attributeFilter:['class','style']};
+const RO=new WeakSet();const rz=new ResizeObserver(()=>sched());
+const run=()=>{try{mo.disconnect();movePk();pageFlow();fixCharts();bumpPage();document.querySelectorAll('.workspace .page.active svg').forEach(v=>{if(!RO.has(v)){RO.add(v);rz.observe(v)}});setTimeout(()=>{bumpPage();try{if(document.querySelector('.page.active[data-page=cashflow]')&&typeof cfFit==='function')cfFit()}catch(_){}},150)}catch(e){console.error(e)}finally{setTimeout(()=>mo.observe(ws,OPT),200)}};
+const sched=()=>{clearTimeout(tm);tm=setTimeout(run,120)};
+const ws=document.querySelector('.workspace');if(!ws)return;
+mo=new MutationObserver(sched);mo.observe(ws,OPT);
+window.addEventListener('resize',()=>{ws.querySelectorAll('[data-fz]').forEach(e=>{if(e instanceof SVGElement){e.style.fontSize='';delete e.dataset.fz}});sched()});
+[800,1800,3500].forEach(t=>setTimeout(sched,t));window.__bump=run;
 })();
 </script></body>
 <script>
